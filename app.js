@@ -353,11 +353,15 @@
 
     if (!anyLive) return;
 
-    var s = document.createElement("script");
-    s.async = true;
-    s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(clientId);
-    s.crossOrigin = "anonymous";
-    document.head.appendChild(s);
+    // 정적 HTML <head>에 이미 AdSense 스크립트가 있으면 중복 삽입하지 않는다.
+    var existing = document.querySelector('script[src*="adsbygoogle.js"]');
+    if (!existing) {
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(clientId);
+      s.crossOrigin = "anonymous";
+      document.head.appendChild(s);
+    }
 
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});

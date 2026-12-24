@@ -22,7 +22,7 @@ window.SITE_CONFIG = {
    *    - [data-ad] 자리의 "광고 영역 · 준비 중" 표시가 실제 광고 코드로 바뀝니다.
    *    한쪽이라도 비어 있으면 그 자리는 준비 중 표시 그대로 남습니다.
    */
-  ADSENSE_CLIENT_ID: "", // 예: "ca-pub-1234567890123456"
+  ADSENSE_CLIENT_ID: "ca-pub-6306330835207722",
 
   ADSENSE_SLOTS: {
     topBanner: "", // 상단 배너 — index.html 상단

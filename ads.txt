@@ -1,5 +1,1 @@
-# ads.txt — Google AdSense 승인 후 사용하세요.
-# 1) 아래 주석을 풀고 pub-0000000000000000 부분을 실제 게시자 ID(예: pub-1234567890123456)로 바꿉니다.
-# 2) AdSense 승인 전에는 빈 ads.txt로 두어도 문제없습니다.
-#
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-6306330835207722, DIRECT, f08c47fec0942fa0
