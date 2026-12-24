@@ -1090,6 +1090,7 @@ tbody tr.is-selected th { color: var(--brand-dark); }
   .preset-row::-webkit-scrollbar { display: none; }
   .preset-row > * { flex: none; }
   .preset-row--hero { min-width: 0; }
+  .preset-row[data-presets] .preset-label { display: none; }
   .preset-chip { padding: 6px 11px; font-size: 0.82rem; }
   .preset-chip--hero { padding: 8px 13px; font-size: 0.86rem; }
   .result-cta { gap: 7px; }
