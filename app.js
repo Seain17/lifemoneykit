@@ -229,7 +229,7 @@
     panels.forEach(function (p) {
       p.hidden = p.id !== "panel-" + target;
     });
-    activatePendingAds(document.getElementById("panel-" + target));
+    activateDeferredAds(document.getElementById("panel-" + target));
     $$("[data-launch]").forEach(function (el) {
       el.classList.toggle("is-current", el.getAttribute("data-launch") === target);
     });
@@ -722,13 +722,29 @@
     return !!(el && el.getClientRects && el.getClientRects().length);
   }
 
-  // 숨겨진 탭·좁은 화면(사이드 광고) 안의 광고 자리는 폭이 0이라 AdSense가 채우지 못한다.
-  // 화면에 드러난 순간에 한 번만 push한다.
-  function activatePendingAds(root) {
-    $$("ins.adsbygoogle[data-ad-pending]", root || document).forEach(function (ins) {
-      if (!isRendered(ins)) return;
-      ins.removeAttribute("data-ad-pending");
-      pushAdIns(ins);
+  function makeAdIns(clientId, slot) {
+    var ins = document.createElement("ins");
+    ins.className = "adsbygoogle";
+    ins.style.display = "block";
+    ins.setAttribute("data-ad-client", clientId);
+    ins.setAttribute("data-ad-slot", slot);
+    ins.setAttribute("data-ad-format", "auto");
+    ins.setAttribute("data-full-width-responsive", "true");
+    return ins;
+  }
+
+  // 숨겨진 계산기 탭·좁은 화면(사이드 광고)에서 처음 처리된 광고는 폭이 0이라 채워지지 않는다.
+  // 화면에 드러나면 그 자리의 <ins>를 새로 만들어 한 번만 다시 요청한다.
+  // (AdSense는 push()를 문서 순서상 아직 처리되지 않은 첫 <ins>에 연결하므로,
+  //  새 <ins>로 바꾼 직후 바로 push해야 올바른 자리에 연결된다.)
+  function activateDeferredAds(root) {
+    $$("[data-ad] ins.adsbygoogle[data-ad-deferred]", root || document).forEach(function (old) {
+      if (!isRendered(old)) return;
+      var slotEl = old.parentElement;
+      if (!slotEl) return;
+      var fresh = makeAdIns(old.getAttribute("data-ad-client"), old.getAttribute("data-ad-slot"));
+      slotEl.replaceChild(fresh, old);
+      pushAdIns(fresh);
     });
   }
 
@@ -746,13 +762,9 @@
       anyLive = true;
       el.classList.add("ad-live");
       el.innerHTML = "";
-      var ins = document.createElement("ins");
-      ins.className = "adsbygoogle";
-      ins.style.display = "block";
-      ins.setAttribute("data-ad-client", clientId);
-      ins.setAttribute("data-ad-slot", slot);
-      ins.setAttribute("data-ad-format", "auto");
-      ins.setAttribute("data-full-width-responsive", "true");
+      var ins = makeAdIns(clientId, slot);
+      // 지금 화면에 보이지 않는 자리(숨겨진 계산기 탭, 1440px 미만 사이드 광고)는 나중에 다시 요청한다.
+      if (!isRendered(el)) ins.setAttribute("data-ad-deferred", "1");
       el.appendChild(ins);
     });
 
@@ -768,20 +780,15 @@
       document.head.appendChild(s);
     }
 
-    // <ins>마다 한 번씩 push해야 여러 슬롯이 모두 채워진다.
-    // 화면에 보이지 않는 자리(숨겨진 계산기 탭, 1440px 미만 사이드 광고)는 드러날 때까지 미룬다.
-    $$("ins.adsbygoogle").forEach(function (ins) {
-      if (isRendered(ins)) {
-        pushAdIns(ins);
-      } else {
-        ins.setAttribute("data-ad-pending", "1");
-      }
+    // <ins>마다 한 번씩 문서 순서대로 push해야 여러 슬롯이 모두 올바른 자리에 채워진다.
+    $$("[data-ad] ins.adsbygoogle").forEach(function (ins) {
+      pushAdIns(ins);
     });
 
     var resizeTimer = null;
     window.addEventListener("resize", function () {
       if (resizeTimer) clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function () { activatePendingAds(document); }, 200);
+      resizeTimer = setTimeout(function () { activateDeferredAds(document); }, 200);
     });
   }
 
