@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://seain17.github.io/life-money-kit/sitemap.xml
+Sitemap: https://seain17.github.io/lifemoneykit/sitemap.xml

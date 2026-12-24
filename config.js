@@ -9,7 +9,7 @@
  */
 window.SITE_CONFIG = {
   SITE_NAME: "생활비 키트",
-  SITE_URL: "https://seain17.github.io/life-money-kit/",
+  SITE_URL: "https://seain17.github.io/lifemoneykit/",
   CONTACT_EMAIL: "hello@lemonade-studio.com",
 
   /* ── Google AdSense ──────────────────────────────────────────

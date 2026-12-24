@@ -1,10 +1,10 @@
-# 생활비 키트 (life-money-kit)
+# 생활비 키트 (lifemoneykit)
 
 생활비·세금·절약을 계산하는 무료 정적 웹사이트입니다.
 프리랜서 원천징수(3.3%·2.2%·8.8%), 연봉 실수령액, 지역화폐·온누리상품권 절약액, 예적금 만기 수령액·대출 이자를 계산할 수 있습니다.
 
-- 배포 주소: https://seain17.github.io/life-money-kit/
-- 저장소: https://github.com/Seain17/life-money-kit
+- 배포 주소: https://seain17.github.io/lifemoneykit/
+- 저장소: https://github.com/Seain17/lifemoneykit
 
 ## 구성
 
