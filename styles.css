@@ -251,8 +251,8 @@ button { font-family: inherit; }
     font-size: 0.74rem;
     line-height: 1.45;
   }
-  .ad-slot--side-left { left: max(12px, calc(50% - 540px - 176px)); }
-  .ad-slot--side-right { right: max(12px, calc(50% - 540px - 176px)); }
+  .ad-slot--side-left { left: max(6px, calc(50% - 540px - 168px)); }
+  .ad-slot--side-right { right: max(6px, calc(50% - 540px - 168px)); }
   .ad-slot.ad-live.ad-slot--side { margin: 0; padding: 0; }
 }
 
