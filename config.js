@@ -39,7 +39,7 @@ window.SITE_CONFIG = {
    * 3) COUPANG_ENABLED를 true로 바꾸면 링크가 비어 있어도 대가성 문구를 표시합니다.
    *    (쿠팡파트너스는 링크가 실제로 걸린 상태에서만 문구가 표시되면 됩니다.)
    */
-  COUPANG_ENABLED: false,
+  COUPANG_ENABLED: true,
 
   COUPANG_DISCLOSURE: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
 
@@ -47,9 +47,9 @@ window.SITE_CONFIG = {
     {
       id: "coupang-1",
       tag: "가계부",
-      title: "생활비 절약 가계부 · 용돈기입장",
-      desc: "고정비와 변동비를 나눠 적기 좋은 가계부. 지역화폐·온누리 절약액을 기록할 때 함께 쓰기 좋아요.",
-      url: ""
+      title: "2027년 가계부 부자되기 프로젝트",
+      desc: "수입·지출·저축 흐름을 한눈에 정리하는 2027년 스프링형 가계부",
+      url: "https://link.coupang.com/a/jJGKcUEm6u"
     },
     {
       id: "coupang-2",
