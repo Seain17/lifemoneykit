@@ -10,7 +10,7 @@
 window.SITE_CONFIG = {
   SITE_NAME: "생활비 키트",
   SITE_URL: "https://seain17.github.io/life-money-kit/",
-  CONTACT_EMAIL: "cyunryung@gmail.com",
+  CONTACT_EMAIL: "hello@lemonade-studio.com",
 
   /* ── Google AdSense ──────────────────────────────────────────
    * 1) 애드센스 승인 후 ADSENSE_CLIENT_ID에 "ca-pub-1234567890123456" 형식의
