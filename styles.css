@@ -601,6 +601,22 @@ tbody tr.is-selected th { color: var(--brand-dark); }
   font-weight: 800;
   letter-spacing: 0.05em;
 }
+/* 쿠팡파트너스 다이나믹 배너 래퍼 — 좁은 화면에서 가로 넘침 없이 스크롤 */
+.cp-banner {
+  max-width: 100%;
+  margin-top: 18px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+  justify-content: safe center;
+  -webkit-overflow-scrolling: touch;
+}
+.cp-banner-inner {
+  flex: 0 0 auto;
+  max-width: none;
+  line-height: 0;
+}
 
 /* ---------- 가이드 카드 ---------- */
 .guide-grid {
