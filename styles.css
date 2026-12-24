@@ -232,6 +232,29 @@ button { font-family: inherit; }
 }
 .ad-slot--inline { min-height: 82px; margin: 20px auto 6px; }
 .ad-slot--mid { min-height: 100px; margin: 28px auto 8px; }
+/* 좌우 세로형 사이드바 광고 — 1440px 이상 넓은 화면에서만 표시 */
+.ad-slot--side { display: none; }
+@media (min-width: 1440px) and (min-height: 700px) {
+  .ad-slot--side {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 160px;
+    max-width: none;
+    height: 600px;
+    min-height: 0;
+    margin: 0;
+    padding: 10px;
+    z-index: 20;
+    font-size: 0.74rem;
+    line-height: 1.45;
+  }
+  .ad-slot--side-left { left: max(12px, calc(50% - 540px - 176px)); }
+  .ad-slot--side-right { right: max(12px, calc(50% - 540px - 176px)); }
+  .ad-slot.ad-live.ad-slot--side { margin: 0; padding: 0; }
+}
 
 /* ---------- 계산기 셸 ---------- */
 .calculator-shell { padding-bottom: 10px; }

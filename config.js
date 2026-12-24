@@ -27,6 +27,7 @@ window.SITE_CONFIG = {
    *  midBanner : 섹션 사이 가로 배너 (계산기 ↔ 추천 아이템, 가이드 ↔ FAQ)
    *  inFeed    : 인피드 (계산기 탭 4개 각각의 결과 아래 · 가이드 4편 본문 중간)
    *  bottom    : 모든 페이지 하단 (푸터 위)
+   *  sideLeft / sideRight : 1440px 이상 넓은 PC 화면 좌우 160×600 세로 배너
    */
   ADSENSE_CLIENT_ID: "ca-pub-6306330835207722",
 
@@ -34,7 +35,9 @@ window.SITE_CONFIG = {
     topBanner: "", // 상단 배너 — index.html 상단 · 가이드 상단
     midBanner: "", // 중간 배너 — 계산기 아래 · 가이드와 FAQ 사이
     inFeed: "",    // 인피드 — 계산기 탭 4개 결과 아래 · 가이드 본문 중간
-    bottom: ""     // 하단 반응형 — 모든 페이지 footer 위
+    bottom: "",    // 하단 반응형 — 모든 페이지 footer 위
+    sideLeft: "",  // 좌측 세로 배너(160×600) — 1440px 이상에서만 표시
+    sideRight: ""  // 우측 세로 배너(160×600) — 1440px 이상에서만 표시
   },
 
   /* ── 쿠팡파트너스 ────────────────────────────────────────────
