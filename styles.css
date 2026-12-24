@@ -242,8 +242,10 @@ button { font-family: inherit; }
 .launch-preview b { color: var(--ink); font-weight: 800; }
 
 /* ---------- 광고 자리 ---------- */
+/* config.js의 ADSENSE_SLOTS에 슬롯 번호가 등록되어 app.js가 .ad-live를 붙이기 전까지는
+   자리 표시(광고 영역 · 준비 중)를 화면에서 완전히 숨긴다. */
 .ad-slot {
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -262,6 +264,7 @@ button { font-family: inherit; }
   text-align: center;
 }
 .ad-slot.ad-live {
+  display: flex;
   border: 0;
   background: transparent;
   max-width: 100%;
@@ -281,10 +284,10 @@ button { font-family: inherit; }
 }
 .ad-slot--inline { min-height: 82px; margin: 20px auto 6px; }
 .ad-slot--mid { min-height: 100px; margin: 28px auto 8px; }
-/* 좌우 세로형 사이드바 광고 — 1440px 이상 넓은 화면에서만 표시 */
-.ad-slot--side { display: none; }
+/* 좌우 세로형 사이드바 광고 — 슬롯이 등록(.ad-live)되고 1440px 이상 넓은 화면일 때만 표시 */
+.ad-slot.ad-slot--side { display: none; }
 @media (min-width: 1440px) and (min-height: 700px) {
-  .ad-slot--side {
+  .ad-slot.ad-live.ad-slot--side {
     display: flex;
     flex-direction: column;
     position: fixed;
