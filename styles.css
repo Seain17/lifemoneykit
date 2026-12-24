@@ -198,14 +198,16 @@ button { font-family: inherit; }
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 92px;
-  margin: 22px 0;
-  padding: 14px;
+  width: 100%;
+  max-width: 970px;
+  min-height: 96px;
+  margin: 24px auto;
+  padding: 14px 16px;
   border: 1px dashed var(--line-strong);
   border-radius: var(--radius-md);
-  background: repeating-linear-gradient(135deg, #fbfdff, #fbfdff 12px, #f6f9fc 12px, #f6f9fc 24px);
+  background: linear-gradient(135deg, #fbfdff 0%, #f5f8fc 100%);
   color: #94a3b8;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   text-align: center;
@@ -213,21 +215,23 @@ button { font-family: inherit; }
 .ad-slot.ad-live {
   border: 0;
   background: transparent;
+  max-width: 100%;
   min-height: 0;
   padding: 0;
-  margin: 20px 0;
+  margin: 20px auto;
 }
 .ad-tag {
   display: inline-block;
   padding: 2px 7px;
   border-radius: 6px;
-  background: #e2e8f0;
+  background: #e8eef5;
   color: #64748b;
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.06em;
 }
-.ad-slot--inline { min-height: 78px; margin: 18px 0 4px; }
+.ad-slot--inline { min-height: 82px; margin: 20px auto 6px; }
+.ad-slot--mid { min-height: 100px; margin: 28px auto 8px; }
 
 /* ---------- 계산기 셸 ---------- */
 .calculator-shell { padding-bottom: 10px; }
@@ -865,7 +869,9 @@ tbody tr.is-selected th { color: var(--brand-dark); }
   .article { padding: 20px 16px; border-radius: 18px; }
   .faq summary { font-size: 0.9rem; }
   .faq details p { padding-left: 0; }
-  .ad-slot { min-height: 76px; margin: 16px 0; }
+  .ad-slot { min-height: 72px; margin: 16px auto; padding: 12px; font-size: 0.78rem; }
+  .ad-slot--inline { min-height: 64px; margin: 14px auto 4px; }
+  .ad-slot--mid { min-height: 76px; margin: 20px auto 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

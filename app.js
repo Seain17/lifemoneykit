@@ -363,14 +363,14 @@
       document.head.appendChild(s);
     }
 
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-      $$("ins.adsbygoogle").forEach(function (ins) {
-        if (!ins.dataset.pushed) {
-          ins.dataset.pushed = "1";
-        }
-      });
-    } catch (e) { /* 광고 스크립트가 막혀도 사이트는 동작 */ }
+    // <ins>마다 한 번씩 push해야 여러 슬롯이 모두 채워진다.
+    $$("ins.adsbygoogle").forEach(function (ins) {
+      if (ins.dataset.pushed) return;
+      ins.dataset.pushed = "1";
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch (e) { /* 광고 스크립트가 막혀도 사이트는 동작 */ }
+    });
   }
 
   /* =========================================================

@@ -21,12 +21,19 @@ window.SITE_CONFIG = {
    *    - <head>에 애드센스 스크립트가 자동으로 추가되고
    *    - [data-ad] 자리의 "광고 영역 · 준비 중" 표시가 실제 광고 코드로 바뀝니다.
    *    한쪽이라도 비어 있으면 그 자리는 준비 중 표시 그대로 남습니다.
+   *
+   * 배치 안내
+   *  topBanner : 모든 페이지 상단 (계산기 상단 · 가이드 본문 위)
+   *  midBanner : 섹션 사이 가로 배너 (계산기 ↔ 추천 아이템, 가이드 ↔ FAQ)
+   *  inFeed    : 인피드 (계산기 탭 4개 각각의 결과 아래 · 가이드 4편 본문 중간)
+   *  bottom    : 모든 페이지 하단 (푸터 위)
    */
   ADSENSE_CLIENT_ID: "ca-pub-6306330835207722",
 
   ADSENSE_SLOTS: {
-    topBanner: "", // 상단 배너 — index.html 상단
-    inFeed: "",    // 계산기 결과 아래 인피드 — index.html 계산기 패널 안
+    topBanner: "", // 상단 배너 — index.html 상단 · 가이드 상단
+    midBanner: "", // 중간 배너 — 계산기 아래 · 가이드와 FAQ 사이
+    inFeed: "",    // 인피드 — 계산기 탭 4개 결과 아래 · 가이드 본문 중간
     bottom: ""     // 하단 반응형 — 모든 페이지 footer 위
   },
 
