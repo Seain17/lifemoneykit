@@ -229,6 +229,7 @@
     panels.forEach(function (p) {
       p.hidden = p.id !== "panel-" + target;
     });
+    activatePendingAds(document.getElementById("panel-" + target));
     $$("[data-launch]").forEach(function (el) {
       el.classList.toggle("is-current", el.getAttribute("data-launch") === target);
     });
@@ -709,6 +710,28 @@
   /* =========================================================
    * 광고 자리 (AdSense)
    * ========================================================= */
+  function pushAdIns(ins) {
+    if (!ins || ins.dataset.pushed) return;
+    ins.dataset.pushed = "1";
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch (e) { /* 광고 스크립트가 막혀도 사이트는 동작 */ }
+  }
+
+  function isRendered(el) {
+    return !!(el && el.getClientRects && el.getClientRects().length);
+  }
+
+  // 숨겨진 탭·좁은 화면(사이드 광고) 안의 광고 자리는 폭이 0이라 AdSense가 채우지 못한다.
+  // 화면에 드러난 순간에 한 번만 push한다.
+  function activatePendingAds(root) {
+    $$("ins.adsbygoogle[data-ad-pending]", root || document).forEach(function (ins) {
+      if (!isRendered(ins)) return;
+      ins.removeAttribute("data-ad-pending");
+      pushAdIns(ins);
+    });
+  }
+
   function initAds() {
     var legacy = cfg.adsense || {};
     var clientId = String(cfg.ADSENSE_CLIENT_ID || legacy.clientId || "").trim();
@@ -746,12 +769,19 @@
     }
 
     // <ins>마다 한 번씩 push해야 여러 슬롯이 모두 채워진다.
+    // 화면에 보이지 않는 자리(숨겨진 계산기 탭, 1440px 미만 사이드 광고)는 드러날 때까지 미룬다.
     $$("ins.adsbygoogle").forEach(function (ins) {
-      if (ins.dataset.pushed) return;
-      ins.dataset.pushed = "1";
-      try {
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
-      } catch (e) { /* 광고 스크립트가 막혀도 사이트는 동작 */ }
+      if (isRendered(ins)) {
+        pushAdIns(ins);
+      } else {
+        ins.setAttribute("data-ad-pending", "1");
+      }
+    });
+
+    var resizeTimer = null;
+    window.addEventListener("resize", function () {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () { activatePendingAds(document); }, 200);
     });
   }
 
