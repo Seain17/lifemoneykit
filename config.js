@@ -53,6 +53,45 @@ window.SITE_CONFIG = {
 
   COUPANG_DISCLOSURE: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
 
+  /* ── 원탭 프리셋 (첫 화면 · 각 계산기 '빠른 금액' 칩) ─────────
+   * label: 버튼에 보이는 금액, value: 실제 입력되는 원 단위 값
+   * savings 에서 hero: true 를 붙인 항목은 첫 화면 원탭 프리셋 줄에도 함께 표시됩니다.
+   */
+  QUICK_PRESETS: {
+    freelancer: [
+      { label: "100만", value: 1000000 },
+      { label: "300만", value: 3000000 },
+      { label: "500만", value: 5000000 },
+      { label: "1,000만", value: 10000000 }
+    ],
+    salary: [
+      { label: "연봉 4,000만", value: 40000000 },
+      { label: "연봉 5,000만", value: 50000000 },
+      { label: "연봉 7,000만", value: 70000000 },
+      { label: "연봉 1억", value: 100000000 }
+    ],
+    local: [
+      { label: "월 30만", value: 300000 },
+      { label: "월 50만", value: 500000 },
+      { label: "월 100만", value: 1000000 }
+    ],
+    savings: {
+      deposit: [
+        { label: "예금 100만", value: 1000000 },
+        { label: "예금 1,000만", value: 10000000 },
+        { label: "예금 3,000만", value: 30000000 }
+      ],
+      loan: [
+        { label: "대출 1,000만", value: 10000000 },
+        { label: "대출 3,000만", value: 30000000, hero: true },
+        { label: "대출 1억", value: 100000000 }
+      ]
+    }
+  },
+
+  /* 계산 결과 아래 '추천 아이템' 전환 CTA 칩 문구 */
+  RESULT_CTA_TEXT: "아낀 돈·실수령액, 이렇게 굴려 보세요",
+
   COUPANG_ITEMS: [
     {
       id: "coupang-1",

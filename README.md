@@ -16,9 +16,9 @@
 | `guide-local-currency.html` | 지역화폐·온누리상품권 비교 가이드 |
 | `guide-savings-loan.html` | 예적금·대출 이자 계산 가이드 |
 | `about.html` / `privacy.html` | 사이트 소개 / 개인정보처리방침 |
-| `config.js` | **광고(AdSense)·쿠팡파트너스 설정 파일** |
+| `config.js` | **광고(AdSense)·쿠팡파트너스·원탭 프리셋 설정 파일** |
 | `calc.js` | 계산 로직 (순수 함수, `window.LifeCalc`) |
-| `app.js` | 화면 동작·탭·광고/제휴 자리 렌더링 |
+| `app.js` | 화면 동작·탭·원탭 프리셋·비율 막대·광고/제휴 자리 렌더링 |
 | `styles.css` | 공통 스타일 (모바일 대응) |
 | `robots.txt` / `sitemap.xml` / `ads.txt` | 검색·광고용 파일 (AI 크롤러 포함 전면 허용) |
 | `llms.txt` | AI 검색(GEO/AEO)용 사이트·계산기·가이드·기준 수치 요약 (마크다운) |
@@ -69,6 +69,26 @@ COUPANG_ITEMS: [
 
 - `url`이 있는 카드는 실제 링크 카드(새 창, `rel="sponsored nofollow noopener"`)로 바뀌고, 페이지 하단의 대가성 문구가 자동으로 표시됩니다.
 - `url`이 비어 있으면 “추천 상품 자리 · 준비 중” 표시가 유지됩니다.
+
+### 3) 첫 화면 원탭 프리셋 · 결과 CTA
+
+`config.js`의 `QUICK_PRESETS`와 `RESULT_CTA_TEXT`로 첫 화면 프리셋 칩과 결과 아래 CTA 문구를 바꿀 수 있습니다.
+
+```js
+QUICK_PRESETS: {
+  freelancer: [{ label: "300만", value: 3000000 }, …],
+  salary: [{ label: "연봉 5,000만", value: 50000000 }, …],
+  local: [{ label: "월 50만", value: 500000 }, …],
+  savings: {
+    deposit: [{ label: "예금 1,000만", value: 10000000 }, …],
+    loan: [{ label: "대출 3,000만", value: 30000000, hero: true }, …] // hero: true → 첫 화면 프리셋 줄에도 표시
+  }
+},
+RESULT_CTA_TEXT: "아낀 돈·실수령액, 이렇게 굴려 보세요",
+```
+
+- 각 계산기 안의 ‘빠른 금액’ 칩과 첫 화면 ‘원탭 프리셋’ 줄이 같은 설정을 쓰므로 한 곳만 고치면 됩니다.
+- 결과 카드의 컬러 비율 막대와 핵심 비교 한 줄은 `app.js`가 `calc.js` 결과로 자동 계산합니다.
 
 ## 로컬에서 확인하기
 

@@ -1,6 +1,9 @@
 /*!
- * 생활비 키트 — 화면 동작 (계산기 연결, 탭, 광고·쿠팡파트너스 자리 렌더링)
- * 계산 로직은 calc.js의 window.LifeCalc를 사용합니다.
+ * 생활비 키트 — 화면 동작
+ *  - 계산기 4종 연결 (계산 로직은 calc.js의 window.LifeCalc)
+ *  - 계산기 탭 · 서브탭 · 퀵 런처 · 원탭 금액 프리셋
+ *  - 결과 비율 막대 · 핵심 비교 한 줄 · 전환 CTA
+ *  - 광고(AdSense) · 쿠팡파트너스 자리 렌더링
  */
 (function () {
   "use strict";
@@ -8,6 +11,8 @@
   var cfg = window.SITE_CONFIG || {};
   var C = window.LifeCalc;
   if (!C) return;
+
+  var currentCalc = "freelancer";
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -46,33 +51,216 @@
     run();
   }
 
+  /* 결과 숫자가 바뀔 때 살짝 튀는 효과 (첫 렌더링에서는 생략) */
+  function flash(el) {
+    if (!el) return;
+    el.classList.remove("is-pop");
+    void el.offsetWidth;
+    el.classList.add("is-pop");
+  }
+  function flashOnChange(form, el) {
+    if (!form) return;
+    if (form.getAttribute("data-ready") === "1") flash(el);
+    else form.setAttribute("data-ready", "1");
+  }
+
+  /* 비율 막대 세그먼트 너비 설정 (0보다 크면 최소 두께 보장) */
+  function setBar(id, ratio) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var r = Math.max(0, Math.min(1, Number(ratio) || 0));
+    var p = r * 100;
+    el.style.width = p.toFixed(2) + "%";
+    el.style.minWidth = (p > 0 && p < 1.5) ? "5px" : "0";
+    el.style.opacity = p > 0 ? "1" : "0";
+  }
+
+  /* =========================================================
+   * 계산기 메타 · 금액 프리셋
+   * ========================================================= */
+  var CALC_META = {
+    freelancer: { name: "프리랜서 원천징수" },
+    salary: { name: "연봉 실수령액" },
+    local: { name: "지역화폐·온누리" },
+    savings: { name: "예적금·대출" }
+  };
+
+  var PRESET_MAP = {
+    freelancer: { input: "fr-amount", calc: "freelancer" },
+    salary: { input: "sal-amount", calc: "salary" },
+    local: { input: "lc-spend", calc: "local" },
+    "savings-deposit": { input: "sv-amount", calc: "savings", subtab: "savings" },
+    "savings-loan": { input: "ln-principal", calc: "savings", subtab: "loan" }
+  };
+
+  function presetList(group) {
+    var qp = cfg.QUICK_PRESETS || {};
+    if (group === "savings-deposit") return (qp.savings && qp.savings.deposit) || [];
+    if (group === "savings-loan") return (qp.savings && qp.savings.loan) || [];
+    return qp[group] || [];
+  }
+
+  function getHeroPresets(calc) {
+    if (calc === "savings") {
+      var out = [];
+      presetList("savings-deposit").forEach(function (p) {
+        out.push({ group: "savings-deposit", label: p.label, value: p.value });
+      });
+      presetList("savings-loan").forEach(function (p) {
+        if (p.hero) out.push({ group: "savings-loan", label: p.label, value: p.value });
+      });
+      return out;
+    }
+    return presetList(calc).map(function (p) {
+      return { group: calc, label: p.label, value: p.value };
+    });
+  }
+
+  function makePresetChip(label, group, value, extraClass) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "preset-chip" + (extraClass ? " " + extraClass : "");
+    b.setAttribute("data-preset-group", group);
+    b.setAttribute("data-preset-value", String(value));
+    b.textContent = label;
+    b.addEventListener("click", function () {
+      var fromHero = b.classList.contains("preset-chip--hero");
+      applyPreset(group, value);
+      if (fromHero) scrollToResult();
+    });
+    return b;
+  }
+
+  function applyPreset(group, value) {
+    var m = PRESET_MAP[group];
+    if (!m) return;
+    if (currentCalc !== m.calc) activateCalc(m.calc);
+    if (m.subtab) {
+      var sb = $('.calc-subtab[data-subtab="' + m.subtab + '"]');
+      if (sb && !sb.classList.contains("is-active")) sb.click();
+    }
+    if (group === "freelancer") {
+      var gross = $('input[name="fr-mode"][value="gross"]');
+      if (gross) gross.checked = true;
+    } else if (group === "salary") {
+      var modeEl = $("#sal-mode");
+      if (modeEl) modeEl.value = "annual";
+    }
+    var input = document.getElementById(m.input);
+    if (!input) return;
+    input.value = value;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    syncPresetStates();
+  }
+
+  function syncPresetStates() {
+    $$("[data-presets]").forEach(function (row) {
+      var group = row.getAttribute("data-presets");
+      var m = PRESET_MAP[group];
+      var input = m && document.getElementById(m.input);
+      if (!input) return;
+      var cur = Number(input.value);
+      $$(".preset-chip", row).forEach(function (chip) {
+        chip.classList.toggle("is-active", cur === Number(chip.getAttribute("data-preset-value")));
+      });
+    });
+    $$("[data-hero-presets] .preset-chip").forEach(function (chip) {
+      var group = chip.getAttribute("data-preset-group");
+      var m = PRESET_MAP[group];
+      var input = m && document.getElementById(m.input);
+      if (!input) return;
+      var active = Number(input.value) === Number(chip.getAttribute("data-preset-value"));
+      if (active && m.subtab) {
+        var sb = $('.calc-subtab[data-subtab="' + m.subtab + '"]');
+        active = !!(sb && sb.classList.contains("is-active"));
+      }
+      if (m.calc !== currentCalc) active = false;
+      chip.classList.toggle("is-active", active);
+    });
+  }
+
+  function initPresets() {
+    $$("[data-presets]").forEach(function (row) {
+      var group = row.getAttribute("data-presets");
+      var list = presetList(group);
+      if (!list.length) return;
+      row.innerHTML = "";
+      var lbl = document.createElement("span");
+      lbl.className = "preset-label";
+      lbl.textContent = "빠른 금액";
+      row.appendChild(lbl);
+      list.forEach(function (p) {
+        row.appendChild(makePresetChip(p.label, group, p.value));
+      });
+    });
+    syncPresetStates();
+  }
+
+  function renderHeroPresets(calc) {
+    var box = $("[data-hero-presets]");
+    if (box) {
+      box.innerHTML = "";
+      getHeroPresets(calc).forEach(function (p) {
+        box.appendChild(makePresetChip(p.label, p.group, p.value, "preset-chip--hero"));
+      });
+    }
+    var nameEl = $("[data-hero-calc-name]");
+    if (nameEl && CALC_META[calc]) nameEl.textContent = CALC_META[calc].name;
+    syncPresetStates();
+  }
+
   /* =========================================================
    * 탭 (계산기 4종)
    * ========================================================= */
-  function initTabs() {
+  function activateCalc(name) {
     var tabs = $$(".calc-tab");
     var panels = $$(".calc-panel");
     if (!tabs.length || !panels.length) return;
 
-    function activate(name) {
-      var valid = tabs.some(function (t) { return t.getAttribute("data-target") === name; });
-      var target = valid ? name : tabs[0].getAttribute("data-target");
-      tabs.forEach(function (t) {
-        var on = t.getAttribute("data-target") === target;
-        t.setAttribute("aria-selected", on ? "true" : "false");
-        t.tabIndex = on ? 0 : -1;
-      });
-      panels.forEach(function (p) {
-        var on = p.id === "panel-" + target;
-        p.hidden = !on;
-      });
-    }
+    var valid = tabs.some(function (t) { return t.getAttribute("data-target") === name; });
+    var target = valid ? name : tabs[0].getAttribute("data-target");
+    currentCalc = target;
+
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("data-target") === target;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function (p) {
+      p.hidden = p.id !== "panel-" + target;
+    });
+    $$("[data-launch]").forEach(function (el) {
+      el.classList.toggle("is-current", el.getAttribute("data-launch") === target);
+    });
+    renderHeroPresets(target);
+  }
+
+  function scrollToPanel(name) {
+    var panel = document.getElementById("panel-" + name);
+    if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function scrollToResult() {
+    var panel = document.getElementById("panel-" + currentCalc);
+    if (!panel) return;
+    var mobile = window.matchMedia && window.matchMedia("(max-width: 900px)").matches;
+    var visibleSub = panel.querySelector(".calc-subpanel:not([hidden])");
+    var target = mobile
+      ? ((visibleSub && visibleSub.querySelector(".calc-result")) || panel.querySelector(".calc-result") || panel)
+      : panel;
+    if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function initTabs() {
+    var tabs = $$(".calc-tab");
+    if (!tabs.length) return;
 
     tabs.forEach(function (tab, idx) {
       tab.addEventListener("click", function () {
         var name = tab.getAttribute("data-target");
-        activate(name);
+        activateCalc(name);
         if (history.replaceState) history.replaceState(null, "", "#" + name);
+        scrollToPanel(name);
       });
       tab.addEventListener("keydown", function (e) {
         var dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
@@ -96,14 +284,81 @@
       var h = (location.hash || "").replace("#", "");
       if (!hashMap[h]) return;
       var target = hashMap[h];
-      activate(target);
+      activateCalc(target);
       var panel = document.getElementById("panel-" + target);
       if (panel && panel.scrollIntoView) {
         setTimeout(function () { panel.scrollIntoView({ block: "start" }); }, 0);
       }
     }
     fromHash();
+    var h0 = (location.hash || "").replace("#", "");
+    if (!hashMap[h0]) {
+      var selected = tabs.filter(function (t) { return t.getAttribute("aria-selected") === "true"; })[0] || tabs[0];
+      activateCalc(selected.getAttribute("data-target"));
+    }
     window.addEventListener("hashchange", fromHash);
+  }
+
+  /* =========================================================
+   * 퀵 런처 · 다음 계산기 CTA · 첫 화면 미리보기 숫자
+   * ========================================================= */
+  function initLauncher() {
+    $$("[data-launch]").forEach(function (card) {
+      card.addEventListener("click", function (e) {
+        var name = card.getAttribute("data-launch");
+        e.preventDefault();
+        activateCalc(name);
+        if (history.replaceState) history.replaceState(null, "", "#" + name);
+        scrollToPanel(name);
+      });
+    });
+    $$("[data-goto-calc]").forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        var name = link.getAttribute("data-goto-calc");
+        e.preventDefault();
+        activateCalc(name);
+        if (history.replaceState) history.replaceState(null, "", "#" + name);
+        scrollToPanel(name);
+      });
+    });
+  }
+
+  function initCta() {
+    var text = cfg.RESULT_CTA_TEXT;
+    if (!text) return;
+    $$('[data-cta="recommend"] .cta-text').forEach(function (el) { el.textContent = text; });
+  }
+
+  function initLauncherPreviews() {
+    var frType = $("#fr-type") ? $("#fr-type").value : "business2026";
+    setText($("[data-launch-preview='freelancer']"), won(C.freelanceFromGross(num($("#fr-amount")), frType).net));
+
+    var sal = C.calcSalary({
+      mode: $("#sal-mode") ? $("#sal-mode").value : "annual",
+      amount: num($("#sal-amount")),
+      dependents: num($("#sal-dependents"), 1),
+      monthlyTaxFree: num($("#sal-taxfree"), 0)
+    });
+    setText($("[data-launch-preview='salary']"), won(sal.monthlyNet));
+
+    var lc = C.calcLocalCurrency({
+      monthlySpend: num($("#lc-spend")),
+      localRate: num($("#lc-rate"), 10),
+      localCap: num($("#lc-local-cap"), 0),
+      onnuriRate: num($("#lc-onnuri-rate"), 7),
+      onnuriCap: num($("#lc-onnuri-cap"), 0)
+    });
+    setText($("[data-launch-preview='local']"), won(lc.local.yearly));
+
+    var sv = C.calcSavings({
+      product: $("#sv-product") ? $("#sv-product").value : "deposit",
+      amount: num($("#sv-amount")),
+      annualRate: num($("#sv-rate")),
+      months: num($("#sv-months"), 12),
+      compound: $("#sv-compound") ? $("#sv-compound").checked : false,
+      taxMode: $("#sv-tax") ? $("#sv-tax").value : "general"
+    });
+    setText($("[data-launch-preview='savings']"), won(sv.maturity));
   }
 
   /* =========================================================
@@ -132,6 +387,34 @@
       setText("fr-expense", won(res.expense));
       setText("fr-rate", pct(res.effectiveRate));
 
+      // 비율 막대 + 핵심 비교 한 줄
+      var netRatio = res.gross > 0 ? res.net / res.gross : 0;
+      var taxRatio = res.gross > 0 ? res.totalTax / res.gross : 0;
+      setBar("fr-bar-net", netRatio);
+      setBar("fr-bar-tax", taxRatio);
+      setText("fr-bar-net-pct", pct(netRatio, 1));
+      setText("fr-bar-tax-pct", pct(taxRatio, 1));
+
+      var rows = C.freelanceCompare(res.gross);
+      var best = rows.reduce(function (a, b) { return b.net > a.net ? b : a; }, rows[0]);
+      var altNames = {
+        business2026: "2026년 지급분(3.3%)",
+        business2027: "2027년 지급분(2.2%)",
+        other: "기타소득(8.8%)"
+      };
+      var line;
+      if (res.gross <= 0) {
+        line = "금액을 넣거나 위 금액 칩을 누르면 실수령 비율을 바로 보여드려요.";
+      } else if (best.type === typeKey) {
+        line = "세 유형 중 실수령이 가장 많아요";
+        if (best.type !== "other") {
+          line += " · 기타소득(8.8%) 대비 " + won(res.net - rows[rows.length - 1].net) + " 더 받아요";
+        }
+      } else {
+        line = altNames[best.type] + "이면 실수령 " + won(best.net) + " · 지금보다 " + won(best.net - res.net) + " 더 받아요";
+      }
+      setText("fr-compare-line", line);
+
       var isOther = typeKey === "other";
       show($("#fr-taxable-row"), true);
       show($("#fr-expense-row"), isOther);
@@ -144,7 +427,6 @@
       setText("fr-type-note", typeNote);
 
       // 같은 세전 금액 기준 유형별 비교
-      var rows = C.freelanceCompare(res.gross);
       var tbody = $("#fr-compare-body");
       if (tbody) {
         tbody.innerHTML = rows.map(function (r) {
@@ -156,6 +438,8 @@
             "</tr>";
         }).join("");
       }
+
+      flashOnChange(form, $("#fr-net"));
     });
   }
 
@@ -195,6 +479,35 @@
       setText("sal-taxbase", won(r.taxBase));
       setText("sal-annual-tax", won(r.annualIncomeTax));
       setText("sal-rate", pct(r.deductionRate));
+
+      // 비율 막대: 실수령 / 4대보험 / 세금
+      var g = r.monthlyGross;
+      var netRatio = g > 0 ? r.monthlyNet / g : 0;
+      var insRatio = g > 0 ? r.insuranceMonthly / g : 0;
+      var taxRatio = g > 0 ? (r.monthlyIncomeTax + r.monthlyLocalTax) / g : 0;
+      setBar("sal-bar-net", netRatio);
+      setBar("sal-bar-ins", insRatio);
+      setBar("sal-bar-tax", taxRatio);
+      setText("sal-bar-net-pct", pct(netRatio, 1));
+      setText("sal-bar-ins-pct", pct(insRatio, 1));
+      setText("sal-bar-tax-pct", pct(taxRatio, 1));
+
+      var salLine;
+      if (r.annualGross <= 0) {
+        salLine = "연봉을 넣거나 위 금액 칩을 누르면 실수령 비율을 바로 보여드려요.";
+      } else {
+        var up = C.calcSalary({
+          mode: "annual",
+          amount: r.annualGross + 10000000,
+          dependents: dependents,
+          monthlyTaxFree: taxFree
+        });
+        var raise = up.monthlyNet - r.monthlyNet;
+        salLine = "연봉이 1,000만 원 오르면 월 실수령 +" + won(raise) + " (세전 증가의 " + pct(raise / (10000000 / 12), 1) + ")";
+      }
+      setText("sal-compare-line", salLine);
+
+      flashOnChange(form, $("#sal-net-monthly"));
     });
   }
 
@@ -229,6 +542,27 @@
       setText("lc-better-desc", r.diffMonthly === 0
         ? "두 상품의 월 절약액이 같아요. 자주 가는 가게에서 쓸 수 있는 쪽을 고르세요."
         : "월 " + won(r.diffMonthly) + " · 연 " + won(r.diffYearly) + " 차이입니다. 두 상품은 구매 한도가 따로 있어 쓰는 곳에 맞춰 나눠 쓸 수 있어요.");
+
+      // 비율 막대: 내 돈 / 절약 (지역화폐 적용 기준)
+      var spendApplied = r.local.appliedSpend;
+      var saveRatio = spendApplied > 0 ? r.local.monthly / spendApplied : 0;
+      setBar("lc-bar-spend", 1 - saveRatio);
+      setBar("lc-bar-save", saveRatio);
+      setText("lc-bar-spend-pct", pct(1 - saveRatio, 1));
+      setText("lc-bar-save-pct", pct(saveRatio, 1));
+
+      var lcLine;
+      if (r.spend <= 0) {
+        lcLine = "월 생활비를 넣거나 위 금액 칩을 누르면 절약 비율을 바로 보여드려요.";
+      } else if (r.diffMonthly === 0) {
+        lcLine = "지역화폐 월 " + won(r.local.monthly) + " vs 온누리 월 " + won(r.onnuri.monthly) + " · 두 상품 절약액이 같아요";
+      } else {
+        lcLine = "지역화폐 월 " + won(r.local.monthly) + " vs 온누리 월 " + won(r.onnuri.monthly) + " → " +
+          (localBetter ? "지역화폐" : "온누리") + "가 월 " + won(r.diffMonthly) + " 더 유리";
+      }
+      setText("lc-compare-line", lcLine);
+
+      flashOnChange(form, $("#lc-local-yearly"));
     });
   }
 
@@ -250,6 +584,7 @@
         subPanels.forEach(function (p) {
           p.hidden = p.id !== "sub-" + name;
         });
+        syncPresetStates();
       });
     });
   }
@@ -286,6 +621,25 @@
       show($("#sv-tax-split"), taxMode === "general");
       setText("sv-aftertax", won(r.afterTaxInterest));
       setText("sv-effective", pct(r.effectiveAnnualRate, 2) + " (세후, 연 환산)");
+
+      // 비율 막대: 원금 / 세후 이자
+      var mat = r.maturity;
+      var prinRatio = mat > 0 ? r.principal / mat : 0;
+      var intRatio = mat > 0 ? r.afterTaxInterest / mat : 0;
+      setBar("sv-bar-principal", prinRatio);
+      setBar("sv-bar-interest", intRatio);
+      setText("sv-bar-principal-pct", pct(prinRatio, 1));
+      setText("sv-bar-interest-pct", pct(intRatio, 1));
+
+      var svLine;
+      if (r.principal <= 0) {
+        svLine = "원금을 넣거나 위 금액 칩을 누르면 세후 이자 비율을 바로 보여드려요.";
+      } else {
+        svLine = "세전 이자 " + won(r.interestBeforeTax) + " − 세금 " + won(r.tax) + " = 세후 이자 " + won(r.afterTaxInterest) + " · 세후 연 " + pct(r.effectiveAnnualRate, 2);
+      }
+      setText("sv-compare-line", svLine);
+
+      flashOnChange(form, $("#sv-maturity"));
     });
   }
 
@@ -306,10 +660,13 @@
 
     bindLive(form, function () {
       var method = $("#ln-method") ? $("#ln-method").value : "equalTotal";
+      var P = num($("#ln-principal"));
+      var rate = num($("#ln-rate"));
+      var months = num($("#ln-months"), 12);
       var r = C.calcLoan({
-        principal: num($("#ln-principal")),
-        annualRate: num($("#ln-rate")),
-        months: num($("#ln-months"), 12),
+        principal: P,
+        annualRate: rate,
+        months: months,
         method: method
       });
 
@@ -321,6 +678,31 @@
       setText("ln-interest", won(r.totalInterest));
       setText("ln-total", won(r.totalPayment));
       setText("ln-desc", methodDescs[method] || "");
+
+      // 비율 막대: 원금 / 이자
+      var total = r.totalPayment;
+      var prinRatio = total > 0 ? r.principal / total : 0;
+      var intRatio = total > 0 ? r.totalInterest / total : 0;
+      setBar("ln-bar-principal", prinRatio);
+      setBar("ln-bar-interest", intRatio);
+      setText("ln-bar-principal-pct", pct(prinRatio, 1));
+      setText("ln-bar-interest-pct", pct(intRatio, 1));
+
+      var lnLine;
+      if (r.principal <= 0) {
+        lnLine = "대출금액을 넣거나 위 금액 칩을 누르면 이자 비율을 바로 보여드려요.";
+      } else if (r.totalInterest <= 0) {
+        lnLine = "이자가 0원이에요 · 갚는 금액이 전부 원금이에요";
+      } else if (method === "equalPrincipal") {
+        var eq = C.calcLoan({ principal: P, annualRate: rate, months: months, method: "equalTotal" });
+        lnLine = "세 가지 상환 방식 중 총 이자가 가장 적어요 · 원리금균등보다 " + won(Math.max(0, eq.totalInterest - r.totalInterest)) + " 아껴요";
+      } else {
+        var best = C.calcLoan({ principal: P, annualRate: rate, months: months, method: "equalPrincipal" });
+        lnLine = "원금균등으로 갚으면 총 이자 " + won(best.totalInterest) + " · 지금보다 " + won(Math.max(0, r.totalInterest - best.totalInterest)) + " 아껴요";
+      }
+      setText("ln-compare-line", lnLine);
+
+      flashOnChange(form, $("#ln-monthly"));
     });
   }
 
@@ -430,14 +812,21 @@
 
   function boot() {
     initTabs();
+    initPresets();
+    initLauncher();
+    initCta();
     initFreelancer();
     initSalary();
     initLocal();
     initSavingsTabs();
     initSavings();
     initLoan();
+    initLauncherPreviews();
     initAds();
     initCoupang();
+    document.addEventListener("input", syncPresetStates);
+    document.addEventListener("change", syncPresetStates);
+    syncPresetStates();
   }
 
   if (document.readyState === "loading") {
