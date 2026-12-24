@@ -1079,7 +1079,21 @@ tbody tr.is-selected th { color: var(--brand-dark); }
   .hero-desc { font-size: 0.9rem; margin-bottom: 12px; }
   .hero-presets { padding: 8px 10px; gap: 7px 8px; border-radius: 14px; margin-bottom: 10px; }
   .hero-presets-calc { font-size: 0.8rem; }
+  .preset-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+    gap: 6px;
+  }
+  .preset-row::-webkit-scrollbar { display: none; }
+  .preset-row > * { flex: none; }
+  .preset-row--hero { min-width: 0; }
+  .preset-chip { padding: 6px 11px; font-size: 0.82rem; }
   .preset-chip--hero { padding: 8px 13px; font-size: 0.86rem; }
+  .result-cta { gap: 7px; }
+  .cta-chip { padding: 9px 13px; font-size: 0.8rem; }
   .launcher { gap: 8px; }
   .launch-card { padding: 10px 9px; gap: 8px; border-radius: 15px; }
   .launch-icon { width: 32px; height: 32px; border-radius: 10px; }
