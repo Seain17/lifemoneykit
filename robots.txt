@@ -1,4 +1,32 @@
+# 생활비 키트 — 모든 검색엔진·AI 검색 크롤러 허용
 User-agent: *
 Allow: /
 
+# AI 검색·생성엔진 크롤러 명시 허용 (GEO/AEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://seain17.github.io/lifemoneykit/sitemap.xml
+
+# AI 크롤러용 사이트 요약(마크다운): https://seain17.github.io/lifemoneykit/llms.txt

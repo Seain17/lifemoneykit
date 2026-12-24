@@ -20,8 +20,15 @@
 | `calc.js` | 계산 로직 (순수 함수, `window.LifeCalc`) |
 | `app.js` | 화면 동작·탭·광고/제휴 자리 렌더링 |
 | `styles.css` | 공통 스타일 (모바일 대응) |
-| `robots.txt` / `sitemap.xml` / `ads.txt` | 검색·광고용 파일 |
+| `robots.txt` / `sitemap.xml` / `ads.txt` | 검색·광고용 파일 (AI 크롤러 포함 전면 허용) |
+| `llms.txt` | AI 검색(GEO/AEO)용 사이트·계산기·가이드·기준 수치 요약 (마크다운) |
 | `404.html` | GitHub Pages 404 페이지 |
+
+### AI 검색(GEO/AEO) 대응
+
+- `llms.txt`: 사이트 소개, 계산기 4종·가이드 4편 링크, 2026·2027년 핵심 기준 수치 요약.
+- 구조화 데이터(JSON-LD): `index.html`에 `WebSite` + `WebApplication` + `FAQPage`, 각 `guide-*.html`에 `Article`.
+- `robots.txt`: `User-agent: *` `Allow: /` 및 주요 AI 크롤러(GPTBot·OAI-SearchBot·PerplexityBot·ClaudeBot 등) 명시 허용 + Sitemap.
 
 ## 애드센스·쿠팡파트너스 설정 방법
 
