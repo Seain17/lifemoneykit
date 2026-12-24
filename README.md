@@ -1,0 +1,82 @@
+# 생활비 키트 (life-money-kit)
+
+생활비·세금·절약을 계산하는 무료 정적 웹사이트입니다.
+프리랜서 원천징수(3.3%·2.2%·8.8%), 연봉 실수령액, 지역화폐·온누리상품권 절약액, 예적금 만기 수령액·대출 이자를 계산할 수 있습니다.
+
+- 배포 주소: https://seain17.github.io/life-money-kit/
+- 저장소: https://github.com/Seain17/life-money-kit
+
+## 구성
+
+| 파일 | 설명 |
+| --- | --- |
+| `index.html` | 메인 페이지 — 계산기 4종(탭), 추천 슬롯, 가이드 목록, FAQ |
+| `guide-freelancer-tax.html` | 프리랜서 원천징수 3.3%·2.2%·8.8% 가이드 |
+| `guide-salary.html` | 2026년 연봉 실수령액·4대보험 가이드 |
+| `guide-local-currency.html` | 지역화폐·온누리상품권 비교 가이드 |
+| `guide-savings-loan.html` | 예적금·대출 이자 계산 가이드 |
+| `about.html` / `privacy.html` | 사이트 소개 / 개인정보처리방침 |
+| `config.js` | **광고(AdSense)·쿠팡파트너스 설정 파일** |
+| `calc.js` | 계산 로직 (순수 함수, `window.LifeCalc`) |
+| `app.js` | 화면 동작·탭·광고/제휴 자리 렌더링 |
+| `styles.css` | 공통 스타일 (모바일 대응) |
+| `robots.txt` / `sitemap.xml` / `ads.txt` | 검색·광고용 파일 |
+| `404.html` | GitHub Pages 404 페이지 |
+
+## 애드센스·쿠팡파트너스 설정 방법
+
+### 1) Google AdSense
+
+`config.js`의 `ADSENSE_CLIENT_ID`와 `ADSENSE_SLOTS` 값만 채우면 됩니다.
+
+```js
+ADSENSE_CLIENT_ID: "ca-pub-1234567890123456", // 애드센스 게시자 ID
+
+ADSENSE_SLOTS: {
+  topBanner: "1111111111", // 상단 배너
+  inFeed: "2222222222",    // 계산기 결과 아래 인피드
+  bottom: "3333333333"     // 하단 반응형
+},
+```
+
+- `ADSENSE_CLIENT_ID`와 각 슬롯이 모두 채워진 자리는 `app.js`가 자동으로 `<ins class="adsbygoogle">` 광고 코드로 바꾸고, `<head>`에 애드센스 스크립트를 추가합니다.
+- 값을 비워 두면 화면에는 “광고 영역 · 준비 중” 자리 표시가 그대로 남습니다.
+- 애드센스 승인 후 `ads.txt`의 주석을 풀고 `pub-0000000000000000`을 실제 게시자 ID로 바꿔 주세요.
+- 도메인 소유 확인용 스니펫을 직접 넣어야 한다면 각 HTML의 `<head>` 주석 위치를 사용하세요.
+
+### 2) 쿠팡파트너스
+
+`config.js`의 `COUPANG_ITEMS[].url`에 파트너스 링크를 넣으면 됩니다.
+
+```js
+COUPANG_ENABLED: false, // 링크 없이 대가성 문구만 먼저 표시하려면 true
+COUPANG_DISCLOSURE: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+COUPANG_ITEMS: [
+  { id: "coupang-1", tag: "가계부", title: "…", desc: "…", url: "https://link.coupang.com/a/…" },
+  …
+]
+```
+
+- `url`이 있는 카드는 실제 링크 카드(새 창, `rel="sponsored nofollow noopener"`)로 바뀌고, 페이지 하단의 대가성 문구가 자동으로 표시됩니다.
+- `url`이 비어 있으면 “추천 상품 자리 · 준비 중” 표시가 유지됩니다.
+
+## 로컬에서 확인하기
+
+정적 파일이므로 아무 정적 서버로 열면 됩니다.
+
+```bash
+python3 -m http.server 8080
+# http://localhost:8080/
+```
+
+계산 로직은 Node에서도 바로 불러와 검증할 수 있습니다.
+
+```bash
+node -e "const c = require('./calc.js'); console.log(c.freelanceFromGross(3000000, 'business2026'));"
+```
+
+## 기준 시점과 주의
+
+- 기준: 2026년 12월 (2026년 귀속 세율, 2026년 4대보험료율, 2026-12-22 공포 소득세법 개정 반영)
+- 모든 계산 결과는 참고용 추정치이며 세무·법률·투자 자문이 아닙니다.
+- 제도가 바뀌면 `calc.js` 상단 상수(`RATES_2026`, `TAX_BRACKETS`, `FREELANCE_TYPES`, `SAVINGS_TAX_RATE`)와 각 가이드 본문을 함께 수정하세요.
