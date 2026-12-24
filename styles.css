@@ -279,6 +279,11 @@ button { font-family: inherit; }
   width: 100%;
   min-height: 0;
 }
+/* 광고가 채워지지 않았을 때(unfilled)는 280px 같은 빈 여백이 남지 않도록 자리를 접는다.
+   광고가 채워지면(data-ad-status="filled") 자동으로 다시 보인다. */
+.ad-slot.ad-live:has(> ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none;
+}
 .ad-tag {
   display: inline-block;
   padding: 2px 7px;
