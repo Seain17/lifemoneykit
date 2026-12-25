@@ -473,6 +473,10 @@ input[type="number"], .result-value, .s-value, .b-val, .ratio, .donut, .launch-p
   gap: 16px;
   align-items: start;
 }
+/* 결과 카드가 실제로 따라붙을 수 있도록 그리드에 최소 높이를 준다 (스티키 이동 여유) */
+@media (min-width: 961px) {
+  .calc-grid { min-height: min(800px, calc(100vh - 165px)); }
+}
 
 .calc-input-card {
   display: grid;
@@ -719,6 +723,7 @@ input[type="number"]:focus, select:focus {
   align-content: start;
   scroll-margin-top: 150px;
   box-shadow: var(--shadow-md);
+  z-index: 1;
 }
 /* 화면보다 긴 결과 카드는 스티키 고정 대신 페이지와 함께 자연스럽게 스크롤 */
 .calc-result.is-tall {
