@@ -51,6 +51,38 @@
     run();
   }
 
+  /* 금액 입력 ↔ 슬라이더 동기화 */
+  function syncRangeStates() {
+    $$("[data-range-for]").forEach(function (range) {
+      var target = document.getElementById(range.getAttribute("data-range-for"));
+      if (!target) return;
+      var min = Number(range.min), max = Number(range.max);
+      var val = Number(target.value);
+      if (!isFinite(val)) val = min;
+      if (val < min) val = min;
+      if (val > max) val = max;
+      range.value = val;
+      var p = max > min ? (val - min) / (max - min) * 100 : 0;
+      range.style.setProperty("--pct", p.toFixed(1) + "%");
+    });
+  }
+
+  function initRanges() {
+    $$("[data-range-for]").forEach(function (range) {
+      var target = document.getElementById(range.getAttribute("data-range-for"));
+      if (!target) return;
+      range.addEventListener("input", function () {
+        var min = Number(range.min), max = Number(range.max);
+        var val = Number(range.value);
+        target.value = val;
+        var p = max > min ? (val - min) / (max - min) * 100 : 0;
+        range.style.setProperty("--pct", p.toFixed(1) + "%");
+        target.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+    });
+    syncRangeStates();
+  }
+
   /* 결과 숫자가 바뀔 때 살짝 튀는 효과 (첫 렌더링에서는 생략) */
   function flash(el) {
     if (!el) return;
@@ -62,6 +94,20 @@
     if (!form) return;
     if (form.getAttribute("data-ready") === "1") flash(el);
     else form.setAttribute("data-ready", "1");
+  }
+
+  /* 도넛 차트 — [ [CSS색, 비율], ... ] 로 conic-gradient 갱신 */
+  function setDonut(id, segments) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var acc = 0;
+    var stops = segments.map(function (s) {
+      var from = acc * 100;
+      acc += Math.max(0, Number(s[1]) || 0);
+      return s[0] + " " + from.toFixed(2) + "% " + Math.min(100, acc * 100).toFixed(2) + "%";
+    });
+    if (acc < 1) stops.push("var(--line) " + (acc * 100).toFixed(2) + "% 100%");
+    el.style.background = "conic-gradient(" + stops.join(", ") + ")";
   }
 
   /* 비율 막대 세그먼트 너비 설정 (0보다 크면 최소 두께 보장) */
@@ -395,6 +441,8 @@
       setBar("fr-bar-tax", taxRatio);
       setText("fr-bar-net-pct", pct(netRatio, 1));
       setText("fr-bar-tax-pct", pct(taxRatio, 1));
+      setDonut("fr-donut", [["var(--seg-primary)", netRatio], ["var(--seg-danger)", taxRatio]]);
+      setText("fr-donut-pct", pct(netRatio, 1));
 
       var rows = C.freelanceCompare(res.gross);
       var best = rows.reduce(function (a, b) { return b.net > a.net ? b : a; }, rows[0]);
@@ -492,6 +540,8 @@
       setText("sal-bar-net-pct", pct(netRatio, 1));
       setText("sal-bar-ins-pct", pct(insRatio, 1));
       setText("sal-bar-tax-pct", pct(taxRatio, 1));
+      setDonut("sal-donut", [["var(--seg-primary)", netRatio], ["var(--seg-info)", insRatio], ["var(--seg-danger)", taxRatio]]);
+      setText("sal-donut-pct", pct(netRatio, 1));
 
       var salLine;
       if (r.annualGross <= 0) {
@@ -551,6 +601,8 @@
       setBar("lc-bar-save", saveRatio);
       setText("lc-bar-spend-pct", pct(1 - saveRatio, 1));
       setText("lc-bar-save-pct", pct(saveRatio, 1));
+      setDonut("lc-donut", [["var(--seg-primary)", 1 - saveRatio], ["var(--seg-warn)", saveRatio]]);
+      setText("lc-donut-pct", pct(saveRatio, 1));
 
       var lcLine;
       if (r.spend <= 0) {
@@ -631,6 +683,8 @@
       setBar("sv-bar-interest", intRatio);
       setText("sv-bar-principal-pct", pct(prinRatio, 1));
       setText("sv-bar-interest-pct", pct(intRatio, 1));
+      setDonut("sv-donut", [["var(--seg-primary)", prinRatio], ["var(--seg-warn)", intRatio]]);
+      setText("sv-donut-pct", pct(intRatio, 1));
 
       var svLine;
       if (r.principal <= 0) {
@@ -688,6 +742,8 @@
       setBar("ln-bar-interest", intRatio);
       setText("ln-bar-principal-pct", pct(prinRatio, 1));
       setText("ln-bar-interest-pct", pct(intRatio, 1));
+      setDonut("ln-donut", [["var(--seg-primary)", prinRatio], ["var(--seg-danger)", intRatio]]);
+      setText("ln-donut-pct", pct(intRatio, 1));
 
       var lnLine;
       if (r.principal <= 0) {
@@ -865,6 +921,7 @@
     initPresets();
     initLauncher();
     initCta();
+    initRanges();
     initFreelancer();
     initSalary();
     initLocal();
@@ -876,7 +933,10 @@
     initCoupang();
     document.addEventListener("input", syncPresetStates);
     document.addEventListener("change", syncPresetStates);
+    document.addEventListener("input", syncRangeStates);
+    document.addEventListener("change", syncRangeStates);
     syncPresetStates();
+    syncRangeStates();
   }
 
   if (document.readyState === "loading") {
