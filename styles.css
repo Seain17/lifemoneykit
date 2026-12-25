@@ -1438,8 +1438,8 @@ tbody tr.is-selected th { color: var(--brand-dark); }
   .calc-head h2 { font-size: 1.16rem; }
   .calc-head p { font-size: 0.86rem; }
   .calc-input-card { padding: 16px; border-radius: 22px; gap: 14px; }
-  .calc-result { padding: 18px 16px; border-radius: 22px; gap: 14px; scroll-margin-top: 118px; }
-  .calc-panel { scroll-margin-top: 118px; }
+  .calc-result { padding: 18px 16px; border-radius: 22px; gap: 14px; scroll-margin-top: 132px; }
+  .calc-panel { scroll-margin-top: 132px; }
   .calc-input-card .preset-chip { padding: 6px 11px; font-size: 0.82rem; }
   .field--amount .input-wrap input { height: 54px; font-size: 1.28rem; }
   .result-value { font-size: clamp(1.85rem, 8.6vw, 2.3rem); }
