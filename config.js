@@ -65,10 +65,10 @@ window.SITE_CONFIG = {
       { label: "1,000만", value: 10000000 }
     ],
     salary: [
-      { label: "연봉 4,000만", value: 40000000 },
-      { label: "연봉 5,000만", value: 50000000 },
-      { label: "연봉 7,000만", value: 70000000 },
-      { label: "연봉 1억", value: 100000000 }
+      { label: "4,000만", value: 40000000 },
+      { label: "5,000만", value: 50000000 },
+      { label: "7,000만", value: 70000000 },
+      { label: "1억", value: 100000000 }
     ],
     local: [
       { label: "월 30만", value: 300000 },
