@@ -707,11 +707,6 @@ input[type="number"]:focus, select:focus {
 .calc-result {
   position: sticky;
   top: 150px;
-  max-height: calc(100vh - 164px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--line-strong) transparent;
   background:
     linear-gradient(#fff, #fff) padding-box,
     linear-gradient(135deg, #8DB9FF 0%, #E2EAF6 34%, #E5E8EB 100%) border-box;
@@ -728,11 +723,7 @@ input[type="number"]:focus, select:focus {
 /* 화면보다 긴 결과 카드는 스티키 고정 대신 페이지와 함께 자연스럽게 스크롤 */
 .calc-result.is-tall {
   position: static;
-  max-height: none;
-  overflow: visible;
 }
-.calc-result::-webkit-scrollbar { width: 6px; }
-.calc-result::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 999px; }
 
 .result-hero { text-align: left; }
 .result-label {
@@ -1409,8 +1400,6 @@ tbody tr.is-selected th { color: var(--brand-dark); }
   .calc-grid { grid-template-columns: 1fr; }
   .calc-result {
     position: static;
-    max-height: none;
-    overflow: visible;
   }
   .calc-panel { scroll-margin-top: 130px; }
   .calc-notes { grid-template-columns: 1fr; }
