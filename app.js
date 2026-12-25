@@ -67,6 +67,16 @@
     });
   }
 
+  /* 결과 카드가 화면보다 길면 스티키 고정을 해제해 내부 스크롤이 생기지 않게 한다 */
+  function syncStickyResults() {
+    var wide = window.innerWidth > 960;
+    var limit = window.innerHeight - 176;
+    $$(".calc-result").forEach(function (el) {
+      var isTall = !wide || (el.scrollHeight > limit);
+      el.classList.toggle("is-tall", isTall);
+    });
+  }
+
   function initRanges() {
     $$("[data-range-for]").forEach(function (range) {
       var target = document.getElementById(range.getAttribute("data-range-for"));
@@ -276,6 +286,7 @@
       p.hidden = p.id !== "panel-" + target;
     });
     activateDeferredAds(document.getElementById("panel-" + target));
+    setTimeout(syncStickyResults, 0);
     $$("[data-launch]").forEach(function (el) {
       el.classList.toggle("is-current", el.getAttribute("data-launch") === target);
     });
@@ -638,6 +649,7 @@
           p.hidden = p.id !== "sub-" + name;
         });
         syncPresetStates();
+        setTimeout(syncStickyResults, 0);
       });
     });
   }
@@ -935,8 +947,16 @@
     document.addEventListener("change", syncPresetStates);
     document.addEventListener("input", syncRangeStates);
     document.addEventListener("change", syncRangeStates);
+    document.addEventListener("input", syncStickyResults);
+    document.addEventListener("change", syncStickyResults);
     syncPresetStates();
     syncRangeStates();
+    syncStickyResults();
+    var stickyTimer = null;
+    window.addEventListener("resize", function () {
+      if (stickyTimer) clearTimeout(stickyTimer);
+      stickyTimer = setTimeout(syncStickyResults, 150);
+    });
   }
 
   if (document.readyState === "loading") {

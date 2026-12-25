@@ -380,7 +380,7 @@ input[type="number"], .result-value, .s-value, .b-val, .ratio, .donut, .launch-p
   z-index: 40;
   padding: 12px 0 10px;
   margin-bottom: 2px;
-  background: linear-gradient(180deg, var(--bg) 62%, rgba(242, 244, 246, 0));
+  background: var(--bg);
 }
 .calc-tabs {
   display: flex;
@@ -424,7 +424,7 @@ input[type="number"], .result-value, .s-value, .b-val, .ratio, .donut, .launch-p
 /* ---------- 계산기 패널 ---------- */
 .calc-panel {
   margin: 6px 0 22px;
-  scroll-margin-top: 136px;
+  scroll-margin-top: 152px;
 }
 .calc-head {
   display: flex;
@@ -483,7 +483,9 @@ input[type="number"], .result-value, .s-value, .b-val, .ratio, .donut, .launch-p
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
 }
-.calc-input-card .preset-row { margin-bottom: 0; }
+.calc-input-card .preset-row { margin-bottom: 0; gap: 6px; }
+.calc-input-card .preset-chip { padding: 6px 12px; font-size: 0.82rem; }
+.calc-input-card .preset-label { padding: 4px 9px; font-size: 0.7rem; }
 
 /* 빠른 금액 프리셋 칩 */
 .preset-row {
@@ -700,8 +702,8 @@ input[type="number"]:focus, select:focus {
 /* ---------- 결과 카드 (스티키) ---------- */
 .calc-result {
   position: sticky;
-  top: 130px;
-  max-height: calc(100vh - 144px);
+  top: 150px;
+  max-height: calc(100vh - 164px);
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -715,8 +717,14 @@ input[type="number"]:focus, select:focus {
   display: grid;
   gap: 16px;
   align-content: start;
-  scroll-margin-top: 130px;
+  scroll-margin-top: 150px;
   box-shadow: var(--shadow-md);
+}
+/* 화면보다 긴 결과 카드는 스티키 고정 대신 페이지와 함께 자연스럽게 스크롤 */
+.calc-result.is-tall {
+  position: static;
+  max-height: none;
+  overflow: visible;
 }
 .calc-result::-webkit-scrollbar { width: 6px; }
 .calc-result::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 999px; }
@@ -1399,6 +1407,7 @@ tbody tr.is-selected th { color: var(--brand-dark); }
     max-height: none;
     overflow: visible;
   }
+  .calc-panel { scroll-margin-top: 130px; }
   .calc-notes { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .cp-grid { grid-template-columns: 1fr 1fr; }
@@ -1435,8 +1444,9 @@ tbody tr.is-selected th { color: var(--brand-dark); }
   .calc-head h2 { font-size: 1.16rem; }
   .calc-head p { font-size: 0.86rem; }
   .calc-input-card { padding: 16px; border-radius: 22px; gap: 14px; }
-  .calc-result { padding: 18px 16px; border-radius: 22px; gap: 14px; scroll-margin-top: 116px; }
+  .calc-result { padding: 18px 16px; border-radius: 22px; gap: 14px; scroll-margin-top: 118px; }
   .calc-panel { scroll-margin-top: 118px; }
+  .calc-input-card .preset-chip { padding: 6px 11px; font-size: 0.82rem; }
   .field--amount .input-wrap input { height: 54px; font-size: 1.28rem; }
   .result-value { font-size: clamp(1.85rem, 8.6vw, 2.3rem); }
   .result-viz { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; }
