@@ -787,6 +787,9 @@ tbody tr.is-selected th { color: var(--brand-dark); }
   gap: 14px;
 }
 .cp-slot { display: grid; }
+/* 아이템 수에 맞춘 그리드 — 1개면 한 줄을 꽉 채우고, 2개면 두 칸으로 나눈다 */
+.cp-grid[data-cp-count="1"] { grid-template-columns: 1fr; }
+.cp-grid[data-cp-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cp-card, .cp-placeholder {
   display: flex;
   flex-direction: column;
@@ -826,6 +829,33 @@ tbody tr.is-selected th { color: var(--brand-dark); }
 .cp-title { font-size: 1rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1.4; }
 .cp-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
 .cp-cta { margin-top: auto; padding-top: 6px; font-size: 0.86rem; font-weight: 800; color: var(--brand-dark); }
+/* 아이템이 1개일 때: 카드를 가로형 피처드 배너처럼 펼쳐 한 줄을 자연스럽게 채운다 */
+.cp-grid[data-cp-count="1"] .cp-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "tag cta"
+    "title cta"
+    "desc cta";
+  align-items: center;
+  column-gap: 28px;
+  row-gap: 6px;
+  padding: 22px 26px;
+}
+.cp-grid[data-cp-count="1"] .cp-tag { grid-area: tag; justify-self: start; }
+.cp-grid[data-cp-count="1"] .cp-title { grid-area: title; font-size: 1.15rem; }
+.cp-grid[data-cp-count="1"] .cp-desc { grid-area: desc; font-size: 0.92rem; }
+.cp-grid[data-cp-count="1"] .cp-cta {
+  grid-area: cta;
+  margin-top: 0;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+.cp-grid[data-cp-count="1"] .cp-card.is-live:hover .cp-cta { background: var(--brand-dark); }
 .cp-placeholder .cp-ph-tag {
   padding: 2px 8px;
   border-radius: 999px;
@@ -1078,6 +1108,7 @@ tbody tr.is-selected th { color: var(--brand-dark); }
   .calc-notes { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .cp-grid { grid-template-columns: 1fr 1fr; }
+  .cp-grid[data-cp-count="1"] { grid-template-columns: 1fr; }
   .launcher { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .calc-tab { flex: 0 0 auto; }
 }
@@ -1126,6 +1157,20 @@ tbody tr.is-selected th { color: var(--brand-dark); }
   .field-row { grid-template-columns: 1fr; }
   .result-stats { grid-template-columns: 1fr 1fr; }
   .cp-grid { grid-template-columns: 1fr; }
+  .cp-grid[data-cp-count="1"],
+  .cp-grid[data-cp-count="2"] { grid-template-columns: 1fr; }
+  .cp-grid[data-cp-count="1"] .cp-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    padding: 18px;
+  }
+  .cp-grid[data-cp-count="1"] .cp-cta {
+    align-self: flex-start;
+    margin-top: 6px;
+    padding: 9px 16px;
+  }
   .guide-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; gap: 18px; }
   .article { padding: 20px 16px; border-radius: 18px; }

@@ -95,24 +95,10 @@ window.SITE_CONFIG = {
   COUPANG_ITEMS: [
     {
       id: "coupang-1",
-      tag: "가계부",
-      title: "2027년 가계부 부자되기 프로젝트",
-      desc: "수입·지출·저축 흐름을 한눈에 정리하는 2027년 스프링형 가계부",
-      url: "https://link.coupang.com/a/jJGKcUEm6u"
-    },
-    {
-      id: "coupang-2",
-      tag: "재테크",
-      title: "초절약 살림법: 1년에 1000만원 모은다!",
-      desc: "고정비와 식비·생활비를 줄여 목돈을 모으는 현실적인 살림·절약 노하우",
-      url: "https://link.coupang.com/a/jJGMbiJ4bA"
-    },
-    {
-      id: "coupang-3",
-      tag: "저축 챌린지",
-      title: "퇴근중독 행운가득 현금 모으는 다이어리 500만원 챌린지 바인더",
-      desc: "하루하루 모은 현금을 채워 500만 원 목돈에 도전하는 챌린지 바인더. 모은 돈이 눈에 보여 꾸준히 저축하기 좋아요.",
-      url: "https://link.coupang.com/a/jJGN5HaTRY"
+      tag: "오늘의 특가",
+      title: "쿠팡 골드박스 · 매일 바뀌는 오늘의 특가",
+      desc: "생필품·생활용품·가전까지 하루 특가로 모은 쿠팡 골드박스예요. 장보기 전에 오늘 할인 품목부터 확인해 보세요.",
+      url: "https://link.coupang.com/a/jLPdznNS8q"
     }
   ]
 };

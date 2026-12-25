@@ -800,14 +800,20 @@
     var items = Array.isArray(cfg.COUPANG_ITEMS) ? cfg.COUPANG_ITEMS : (Array.isArray(cp.items) ? cp.items : []);
     var enabled = cfg.COUPANG_ENABLED === true || cp.enabled === true;
     var slots = $$("[data-coupang-slot]");
+    var liveCount = 0;
 
     slots.forEach(function (el) {
       var idx = Number(el.getAttribute("data-coupang-slot")) || 0;
       var item = items[idx];
-      if (!item || !item.url || !String(item.url).trim()) return;
+      var url = item && item.url ? String(item.url).trim() : "";
+      // 아이템이 없는 자리는 숨겨, 아이템이 1개일 때 옆에 빈 '준비 중' 자리가 남지 않게 한다.
+      if (!url || !/^https?:\/\//i.test(url)) {
+        el.hidden = true;
+        return;
+      }
 
-      var url = String(item.url).trim();
-      if (!/^https?:\/\//i.test(url)) return;
+      el.hidden = false;
+      liveCount++;
 
       var a = document.createElement("a");
       a.className = "cp-card is-live";
@@ -838,6 +844,13 @@
       el.innerHTML = "";
       el.appendChild(a);
     });
+
+    // 남은 카드 수를 그리드에 알려 레이아웃(1개면 전체 폭 가로형)을 맞춘다.
+    var grid = document.querySelector(".cp-grid");
+    if (grid) {
+      grid.setAttribute("data-cp-count", String(liveCount));
+      grid.hidden = liveCount === 0;
+    }
 
     var active = items.some(function (i) { return i && i.url && String(i.url).trim(); });
     var disclosureText = cfg.COUPANG_DISCLOSURE || cp.disclosure || "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
