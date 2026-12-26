@@ -16,6 +16,8 @@
 | `guide-local-currency.html` | 지역화폐·온누리상품권 비교 가이드 |
 | `guide-savings-loan.html` | 예적금·대출 이자 계산 가이드 |
 | `guide-year-end-tax.html` | 2026년 귀속 연말정산 환급 체크리스트·공제 한도 가이드 |
+| `guide-2027-pension.html` | 2027년 국민연금·4대보험 달라지는 점 가이드 (보험료율 10%·크레딧·건강보험·장기요양) |
+| `guide-2027-realestate-tax.html` | 2027년 부동산·세금 달라지는 점 총정리 (양도세·종부세·취득세·전세대출·월세 공제) |
 | `about.html` / `privacy.html` | 사이트 소개 / 개인정보처리방침 |
 | `config.js` | **광고(AdSense)·쿠팡파트너스·원탭 프리셋 설정 파일** |
 | `calc.js` | 계산 로직 (순수 함수, `window.LifeCalc`) |
@@ -27,7 +29,7 @@
 
 ### AI 검색(GEO/AEO) 대응
 
-- `llms.txt`: 사이트 소개, 계산기 4종·가이드 5편 링크, 2026·2027년 핵심 기준 수치 요약.
+- `llms.txt`: 사이트 소개, 계산기 4종·가이드 7편 링크, 2026·2027년 핵심 기준 수치 요약.
 - 구조화 데이터(JSON-LD): `index.html`에 `WebSite` + `WebApplication` + `FAQPage`, 각 `guide-*.html`에 `Article`.
 - `robots.txt`: `User-agent: *` `Allow: /` 및 주요 AI 크롤러(GPTBot·OAI-SearchBot·PerplexityBot·ClaudeBot 등) 명시 허용 + Sitemap.
 
