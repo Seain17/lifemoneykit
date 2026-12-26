@@ -8,7 +8,7 @@
   <meta name="keywords" content="예적금 계산기, 예금 이자 계산, 이자소득세 15.4%, 예금자보호 1억, 대출 이자 계산기, 원리금균등, 원금균등, 만기일시">
   <meta name="author" content="생활비 키트">
   <meta name="robots" content="index,follow">
-  <meta name="theme-color" content="#3182F6">
+  <meta name="theme-color" content="#1B4332">
   <link rel="canonical" href="https://seain17.github.io/lifemoneykit/guide-savings-loan.html">
   <link rel="icon" href="favicon.svg?v=20261225h" type="image/svg+xml">
   <meta property="og:type" content="article">
@@ -31,7 +31,7 @@
   <meta name="twitter:description" content="이자소득세 15.4%, 예금자보호 1억 원, 대출 상환 방식별 총 이자 차이를 예시와 함께 정리했습니다.">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="styles.css?v=20261226a">
+  <link rel="stylesheet" href="styles.css?v=20261226c">
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6306330835207722" crossorigin="anonymous"></script>
   <!-- Google Analytics 4 -->
@@ -81,7 +81,6 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="생활비 키트 홈">
-        <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-text">생활비 키트</span>
       </a>
       <nav class="site-nav" aria-label="주요 메뉴">
@@ -127,7 +126,7 @@
 
         <h2>1. 예금과 적금, 단리와 복리</h2>
         <p>예·적금 만기 수령액은 ‘원금 + 이자 − 세금’입니다. 이자 계산 방식에 따라 금액이 달라집니다.</p>
-        <div class="table-wrap">
+        <div class="table-wrap"><p class="table-hint">좌우로 밀어서 표를 볼 수 있습니다</p>
           <table>
             <thead>
               <tr><th scope="col">구분</th><th scope="col">거치식 예금</th><th scope="col">월납 적금</th></tr>
@@ -151,7 +150,7 @@
 
         <h2>3. 계산 예시로 확인해 보기</h2>
         <h3>거치식 예금: 1,000만 원, 연 3.5%, 12개월, 단리·일반과세</h3>
-        <div class="table-wrap">
+        <div class="table-wrap"><p class="table-hint">좌우로 밀어서 표를 볼 수 있습니다</p>
           <table>
             <thead>
               <tr><th scope="col">항목</th><th scope="col" class="num">금액</th></tr>
@@ -165,7 +164,7 @@
           </table>
         </div>
         <h3>월납 적금: 월 50만 원, 연 3.5%, 12개월, 단리·일반과세</h3>
-        <div class="table-wrap">
+        <div class="table-wrap"><p class="table-hint">좌우로 밀어서 표를 볼 수 있습니다</p>
           <table>
             <thead>
               <tr><th scope="col">항목</th><th scope="col" class="num">금액</th></tr>
@@ -196,7 +195,7 @@
 
         <h2>5. 대출 상환 방식 3가지 비교</h2>
         <p>대출금 3,000만 원, 연 4.5%, 60개월 조건으로 세 가지 상환 방식을 비교하면 다음과 같습니다.</p>
-        <div class="table-wrap">
+        <div class="table-wrap"><p class="table-hint">좌우로 밀어서 표를 볼 수 있습니다</p>
           <table>
             <thead>
               <tr><th scope="col">상환 방식</th><th scope="col" class="num">첫 달 상환액</th><th scope="col" class="num">총 이자</th><th scope="col" class="num">총 상환액</th></tr>
@@ -271,7 +270,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="brand footer-brand"><span class="brand-mark" aria-hidden="true"></span><span>생활비 키트</span></div>
+          <div class="brand footer-brand"><span>생활비 키트</span></div>
           <p class="footer-desc">생활비·세금·절약을 계산하고 기록하는 무료 도구 모음입니다. 모든 계산은 브라우저에서만 이뤄지며 입력값은 저장·전송되지 않습니다.</p>
         </div>
         <div>
@@ -310,6 +309,20 @@
     </div>
   </footer>
 
+  <script>
+    (function () {
+      var wraps = document.querySelectorAll(".article .table-wrap");
+      function mark() {
+        for (var i = 0; i < wraps.length; i++) {
+          wraps[i].classList.toggle("is-scrollable", wraps[i].scrollWidth > wraps[i].clientWidth + 1);
+        }
+      }
+      mark();
+      window.addEventListener("resize", mark);
+      window.addEventListener("load", mark);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(mark);
+    })();
+  </script>
   <script src="config.js?v=20261225h"></script>
   <script src="calc.js"></script>
   <script src="app.js?v=20261225h" defer></script>

@@ -8,7 +8,7 @@
   <meta name="keywords" content="2026 연봉 실수령액, 4대보험료율 2026, 국민연금 9.5%, 건강보험 7.19%, 월급 실수령액 계산기, 근로소득공제, 근로소득세액공제">
   <meta name="author" content="생활비 키트">
   <meta name="robots" content="index,follow">
-  <meta name="theme-color" content="#3182F6">
+  <meta name="theme-color" content="#1B4332">
   <link rel="canonical" href="https://seain17.github.io/lifemoneykit/guide-salary.html">
   <link rel="icon" href="favicon.svg?v=20261225h" type="image/svg+xml">
   <meta property="og:type" content="article">
@@ -31,7 +31,7 @@
   <meta name="twitter:description" content="국민연금 9.5%, 건강보험 7.19%가 실수령액에서 어떻게 빠지는지, 소득세는 어떤 순서로 계산되는지 정리했습니다.">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="styles.css?v=20261226a">
+  <link rel="stylesheet" href="styles.css?v=20261226c">
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6306330835207722" crossorigin="anonymous"></script>
   <!-- Google Analytics 4 -->
@@ -81,7 +81,6 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="생활비 키트 홈">
-        <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-text">생활비 키트</span>
       </a>
       <nav class="site-nav" aria-label="주요 메뉴">
@@ -97,7 +96,7 @@
   <div class="page-head">
     <div class="container">
       <p class="breadcrumb"><a href="index.html">홈</a> › <a href="index.html#guides">가이드</a> › 연봉 실수령액</p>
-      <h1>2026년 연봉 실수령액 계산법 — 4대보험료와 소득세</h1>
+      <h1><span class="h1-main">2026년 연봉 실수령액 계산법</span> <span class="h1-sub"><span class="h1-dash">—</span> 4대보험료와 소득세</span></h1>
       <p class="lead">연봉 5,000만 원이면 월에 얼마 받을까요? 2026년에 달라진 4대보험료율과 소득세 계산 순서를 알면 급여명세서가 왜 그렇게 나오는지 이해할 수 있습니다.</p>
       <p class="page-meta">기준일 2026년 12월 24일 · 읽는 시간 약 6분 · 참고용 정보(세무 상담 아님)</p>
     </div>
@@ -127,18 +126,18 @@
 
         <h2>1. 2026년 4대보험료율: 달라진 것</h2>
         <p>직장가입자는 국민연금·건강보험·장기요양보험·고용보험(실업급여)을 근로자와 사업주가 절반씩 나눠 부담합니다. 2026년에 적용되는 요율은 아래와 같습니다.</p>
-        <div class="table-wrap">
+        <div class="table-wrap"><p class="table-hint">좌우로 밀어서 표를 볼 수 있습니다</p>
           <table>
             <thead>
-              <tr><th scope="col">보험</th><th scope="col">전체 요율</th><th scope="col">근로자 부담</th><th scope="col">사업주 부담</th></tr>
+              <tr><th scope="col">보험</th><th scope="col" class="num">전체 요율</th><th scope="col" class="num">근로자 부담</th><th scope="col" class="num">사업주 부담</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">국민연금</th><td>9.5%</td><td><strong>4.75%</strong></td><td>4.75%</td></tr>
-              <tr><th scope="row">건강보험</th><td>7.19%</td><td><strong>3.595%</strong></td><td>3.595%</td></tr>
-              <tr><th scope="row">장기요양보험</th><td>0.9448% (건강보험료의 13.14%)</td><td><strong>0.4724%</strong></td><td>0.4724%</td></tr>
-              <tr><th scope="row">고용보험 (실업급여)</th><td>1.8%</td><td><strong>0.9%</strong></td><td>0.9%</td></tr>
-              <tr><th scope="row">고용안정·직업능력개발</th><td>0.25% 이상</td><td>없음</td><td>0.25% 이상 (사업장 규모별)</td></tr>
-              <tr><th scope="row">산재보험</th><td>업종별</td><td>없음</td><td>전액</td></tr>
+              <tr><th scope="row">국민연금</th><td class="num">9.5%</td><td class="num"><strong>4.75%</strong></td><td class="num">4.75%</td></tr>
+              <tr><th scope="row">건강보험</th><td class="num">7.19%</td><td class="num"><strong>3.595%</strong></td><td class="num">3.595%</td></tr>
+              <tr><th scope="row">장기요양보험</th><td class="num">0.9448% (건강보험료의 13.14%)</td><td class="num"><strong>0.4724%</strong></td><td class="num">0.4724%</td></tr>
+              <tr><th scope="row">고용보험 (실업급여)</th><td class="num">1.8%</td><td class="num"><strong>0.9%</strong></td><td class="num">0.9%</td></tr>
+              <tr><th scope="row">고용안정·직업능력개발</th><td class="num">0.25% 이상</td><td class="num">없음</td><td class="num">0.25% 이상 (사업장 규모별)</td></tr>
+              <tr><th scope="row">산재보험</th><td class="num">업종별</td><td class="num">없음</td><td class="num">전액</td></tr>
             </tbody>
           </table>
         </div>
@@ -149,7 +148,7 @@
 
         <h2>2. 월급 300만 원이면 얼마가 빠질까</h2>
         <p>비과세 수당이 없고 월 급여가 300만 원인 직장가입자를 예로 들면, 4대보험료로 매달 약 29만 원이 빠집니다.</p>
-        <div class="table-wrap">
+        <div class="table-wrap"><p class="table-hint">좌우로 밀어서 표를 볼 수 있습니다</p>
           <table>
             <thead>
               <tr><th scope="col">항목</th><th scope="col" class="num">근로자 부담 (월)</th></tr>
@@ -185,7 +184,7 @@
 
         <h2>4. 2026년 소득세 기본세율과 근로소득공제</h2>
         <h3>종합소득 기본세율 (2026년 귀속)</h3>
-        <div class="table-wrap">
+        <div class="table-wrap"><p class="table-hint">좌우로 밀어서 표를 볼 수 있습니다</p>
           <table>
             <thead>
               <tr><th scope="col">과세표준</th><th scope="col" class="num">세율</th><th scope="col" class="num">누진공제</th></tr>
@@ -203,7 +202,7 @@
           </table>
         </div>
         <h3>근로소득공제</h3>
-        <div class="table-wrap">
+        <div class="table-wrap"><p class="table-hint">좌우로 밀어서 표를 볼 수 있습니다</p>
           <table>
             <thead>
               <tr><th scope="col">총급여액</th><th scope="col">근로소득공제액</th></tr>
@@ -284,7 +283,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="brand footer-brand"><span class="brand-mark" aria-hidden="true"></span><span>생활비 키트</span></div>
+          <div class="brand footer-brand"><span>생활비 키트</span></div>
           <p class="footer-desc">생활비·세금·절약을 계산하고 기록하는 무료 도구 모음입니다. 모든 계산은 브라우저에서만 이뤄지며 입력값은 저장·전송되지 않습니다.</p>
         </div>
         <div>
@@ -323,6 +322,20 @@
     </div>
   </footer>
 
+  <script>
+    (function () {
+      var wraps = document.querySelectorAll(".article .table-wrap");
+      function mark() {
+        for (var i = 0; i < wraps.length; i++) {
+          wraps[i].classList.toggle("is-scrollable", wraps[i].scrollWidth > wraps[i].clientWidth + 1);
+        }
+      }
+      mark();
+      window.addEventListener("resize", mark);
+      window.addEventListener("load", mark);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(mark);
+    })();
+  </script>
   <script src="config.js?v=20261225h"></script>
   <script src="calc.js"></script>
   <script src="app.js?v=20261225h" defer></script>
