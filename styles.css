@@ -1080,6 +1080,8 @@ tbody tr.is-selected th { color: var(--brand-dark); }
 .guide-card h3 { margin: 0; font-size: 1.04rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.45; }
 .guide-card p { margin: 0; color: var(--muted); font-size: 0.87rem; }
 .guide-card .guide-more { margin-top: auto; padding-top: 6px; font-size: 0.86rem; font-weight: 600; color: var(--brand-dark); }
+.guide-card--wide { grid-column: 1 / -1; background: var(--brand-tint); border-color: #DCE8FA; }
+.guide-card--wide:hover { border-color: #A9BCDA; }
 
 /* ---------- FAQ ---------- */
 .faq { display: grid; gap: 10px; }

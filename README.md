@@ -15,6 +15,7 @@
 | `guide-salary.html` | 2026년 연봉 실수령액·4대보험 가이드 |
 | `guide-local-currency.html` | 지역화폐·온누리상품권 비교 가이드 |
 | `guide-savings-loan.html` | 예적금·대출 이자 계산 가이드 |
+| `guide-year-end-tax.html` | 2026년 귀속 연말정산 환급 체크리스트·공제 한도 가이드 |
 | `about.html` / `privacy.html` | 사이트 소개 / 개인정보처리방침 |
 | `config.js` | **광고(AdSense)·쿠팡파트너스·원탭 프리셋 설정 파일** |
 | `calc.js` | 계산 로직 (순수 함수, `window.LifeCalc`) |
@@ -26,7 +27,7 @@
 
 ### AI 검색(GEO/AEO) 대응
 
-- `llms.txt`: 사이트 소개, 계산기 4종·가이드 4편 링크, 2026·2027년 핵심 기준 수치 요약.
+- `llms.txt`: 사이트 소개, 계산기 4종·가이드 5편 링크, 2026·2027년 핵심 기준 수치 요약.
 - 구조화 데이터(JSON-LD): `index.html`에 `WebSite` + `WebApplication` + `FAQPage`, 각 `guide-*.html`에 `Article`.
 - `robots.txt`: `User-agent: *` `Allow: /` 및 주요 AI 크롤러(GPTBot·OAI-SearchBot·PerplexityBot·ClaudeBot 등) 명시 허용 + Sitemap.
 

@@ -25,7 +25,7 @@ window.SITE_CONFIG = {
    * 배치 안내
    *  topBanner : 모든 페이지 상단 (계산기 상단 · 가이드 본문 위)
    *  midBanner : 섹션 사이 가로 배너 (계산기 ↔ 추천 아이템, 가이드 ↔ FAQ)
-   *  inFeed    : 인피드 (계산기 탭 4개 각각의 결과 아래 · 가이드 4편 본문 중간)
+   *  inFeed    : 인피드 (계산기 탭 4개 각각의 결과 아래 · 가이드 5편 본문 중간)
    *  bottom    : 모든 페이지 하단 (푸터 위)
    *  sideLeft / sideRight : 1440px 이상 넓은 PC 화면 좌우 160×600 세로 배너
    */
