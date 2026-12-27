@@ -928,11 +928,70 @@
     });
   }
 
+  /* =========================================================
+   * 결과에 붙는 제휴 카드 — config.js COUPANG_CONTEXT
+   * 결과 카드의 "추천 아이템으로 내려가기" 링크 자리에, 방금 계산한 숫자를 넣은 카드를 둔다.
+   * ========================================================= */
+  function initContextDeals() {
+    var list = Array.isArray(cfg.COUPANG_CONTEXT) ? cfg.COUPANG_CONTEXT : [];
+    var items = Array.isArray(cfg.COUPANG_ITEMS) ? cfg.COUPANG_ITEMS : [];
+    var baseUrl = items[0] && items[0].url ? String(items[0].url).trim() : "";
+    var made = 0;
+    list.forEach(function (c) {
+      var src = c && c.source ? document.getElementById(c.source) : null;
+      var url = (c && c.url ? String(c.url).trim() : "") || baseUrl;
+      if (!src || !/^https?:\/\//i.test(url)) return;
+      var card = src.closest(".calc-result");
+      var chip = card ? card.querySelector('[data-cta="recommend"]') : null;
+      if (!chip) return;
+
+      var a = document.createElement("a");
+      a.className = "deal";
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "sponsored nofollow noopener";
+      a.setAttribute("data-deal", c.source);
+      var tag = document.createElement("span");
+      tag.className = "deal-tag";
+      tag.textContent = "제휴 · 쿠팡";
+      var title = document.createElement("strong");
+      title.className = "deal-title";
+      var desc = document.createElement("span");
+      desc.className = "deal-desc";
+      desc.textContent = c.desc || "";
+      var cta = document.createElement("span");
+      cta.className = "deal-cta";
+      cta.textContent = (c.cta || "쿠팡에서 보기") + " →";
+      a.appendChild(tag);
+      a.appendChild(title);
+      a.appendChild(desc);
+      a.appendChild(cta);
+
+      var paint = function () {
+        var v = (src.textContent || "").trim();
+        var zero = !v || /^[-−]?0(\.0+)?\s*원?$/.test(v.replace(/,/g, ""));
+        title.textContent = zero ? (cfg.COUPANG_CONTEXT_FALLBACK || "오늘 특가 품목 보기") : String(c.title || "{v}").replace("{v}", v);
+      };
+      paint();
+      if (window.MutationObserver) new MutationObserver(paint).observe(src, { childList: true, characterData: true, subtree: true });
+
+      chip.parentNode.replaceChild(a, chip);
+      made++;
+    });
+    // 같은 링크가 맨 아래 카드에도 있으면 두 번 보이니, 결과에 붙인 뒤에는 아래 카드를 접고 배너만 남긴다
+    if (made) {
+      var grid = document.querySelector(".cp-grid");
+      if (grid) grid.hidden = true;
+      document.documentElement.classList.add("has-deals");
+    }
+  }
+
   function boot() {
     initTabs();
     initPresets();
     initLauncher();
     initCta();
+    initContextDeals();
     initRanges();
     initFreelancer();
     initSalary();

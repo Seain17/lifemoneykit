@@ -1017,3 +1017,181 @@ input[type="number"]:focus, select:focus { border-color: var(--accent); }
   body { background: #fff; }
   .calc-input-card, .calc-result, .article, .calc-extra { border: 1px solid #ccc; position: static; }
 }
+
+/* =========================================================
+   v6 손질 (2026-12-27) — 폰에서 깨지던 곳과 첫 화면 인상
+   - 머리: 폰에서 좌우 여백이 0이 되던 것, 로고 표식
+   - 첫 화면: 옅은 녹색 바탕 + 그림 + 한 줄 요점
+   - 계산기 탭: 폰에서 2×2 단추로(전에는 아랫줄이 탭으로 안 읽혔다)
+   - 빠른 금액: 잘리지 않게 줄바꿈
+   - 제휴 배너: 빈 카드 없이, 폰에서는 옆으로 밀기
+   - 가이드 표: 오른쪽에 더 있다는 표시
+   ========================================================= */
+:root { --wash: #F2F7F3; --mint: #E1EFE6; }
+
+.brand { gap: 9px; }
+.brand-mark { flex: none; width: 28px; height: 28px; border-radius: 8px; display: block; }
+
+/* 첫 화면 */
+.hero { padding: var(--space-10) 0 var(--space-8); border-bottom: 0; background: linear-gradient(180deg, var(--wash) 0%, var(--paper) 100%); }
+.hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--space-8); align-items: center; }
+.hero h1 { font-size: 38px; line-height: 1.24; }
+.hero-art { margin: 0; }
+.hero-art img { display: block; width: 100%; height: auto; }
+.hero-points { display: flex; flex-wrap: wrap; gap: 8px; margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+.hero-points li { padding: 5px 12px; border-radius: 999px; background: var(--mint); color: var(--accent); font-size: var(--fs-13); font-weight: 600; line-height: 1.5; }
+
+/* 계산기 탭 — 고른 탭이 더 또렷하게 */
+.calc-tab[aria-selected="true"] { border-bottom-width: 3px; }
+
+/* 제휴 배너 — 상자 없이 배너만 */
+.cp-banner { padding: 0; border: 0; border-radius: var(--radius-12); justify-content: flex-start; scrollbar-width: none; }
+.cp-banner::-webkit-scrollbar { display: none; }
+@media (min-width: 761px) { .cp-banner { justify-content: center; } }
+
+/* 가이드 표 — 옆으로 더 있으면 오른쪽 끝을 흐리게 */
+.article .table-wrap.is-scrollable { position: relative; background: linear-gradient(90deg, transparent calc(100% - 28px), rgba(27, 67, 50, 0.07) 100%) no-repeat; background-attachment: local, scroll; }
+
+@media (max-width: 960px) {
+  .hero-inner { grid-template-columns: minmax(0, 1fr) 220px; gap: var(--space-5); }
+  .hero h1 { font-size: var(--fs-34); }
+}
+
+@media (max-width: 640px) {
+  /* 머리: 좌우 여백을 본문과 맞춘다(전에는 0이었다). 메뉴는 한 줄로 두고 넘치면 옆으로 민다 */
+  .header-inner { padding: 10px 20px 6px; }
+  .site-nav { flex-wrap: nowrap; width: calc(100% + 40px); margin: 2px -20px 0; padding: 0 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav a { font-size: 14px; padding: 6px 7px; }
+  /* 첫 화면에서는 바로 아래 계산기 탭과 같은 네 항목이라 머리에서는 가이드만 남긴다 */
+  body.home .header-inner { flex-wrap: nowrap; padding: 10px 20px; }
+  body.home .site-nav { width: auto; margin: 0 0 0 auto; padding: 0; overflow: visible; }
+  body.home .site-nav a:not([href$="#guides"]) { display: none; }
+
+  .hero { padding: var(--space-6) 0 var(--space-5); }
+  .hero-inner { display: block; position: relative; }
+  .hero h1 { min-height: 76px; padding-right: 118px; font-size: var(--fs-26); }
+  .hero-art { position: absolute; top: -6px; right: -6px; width: 124px; }
+  .hero-desc { font-size: var(--fs-15); line-height: 1.65; }
+  .hero-points { margin-top: var(--space-3); gap: 6px; }
+  .hero-points li { padding: 4px 10px; }
+
+  /* 탭: 2×2 단추. 고른 것은 채운다 */
+  .calc-tabs-wrap { border-bottom: 0; padding: var(--space-3) 0 0; }
+  .calc-tabs { gap: 8px; }
+  .calc-tab { min-height: 46px; padding: 10px 8px; border: 1px solid var(--rule-strong); border-radius: 10px; background: var(--paper); font-size: var(--fs-15); }
+  .calc-tab[aria-selected="true"] { border: 1px solid var(--accent); background: var(--accent); color: var(--accent-contrast); }
+
+  /* 빠른 금액: 잘리지 않게 줄을 바꾼다 */
+  .preset-row { flex-wrap: wrap; overflow-x: visible; }
+  .preset-label { flex-basis: 100%; }
+  .preset-chip { flex: 1 1 0; min-height: 40px; padding: 4px 6px; }
+}
+
+/* =========================================================
+   v6.1 위계 정리 (2026-12-27) — "화면에 위계가 없고 복잡하다"
+   한 화면에서 눈이 가는 순서를 셋으로 줄인다.
+     1) 결과 숫자 — 짙은 녹색 면 위의 가장 큰 글자. 화면에서 채운 면은 이것 하나다.
+     2) 금액 입력 — 테두리 없는 큰 입력칸과 빠른 금액.
+     3) 나머지(옵션·내역·비교표·안내) — 선과 상자를 걷고 작고 옅게.
+   ========================================================= */
+
+/* 제목은 첫 화면 h1 하나만 크게. 계산기 이름은 한 단계 낮춘다 */
+.calc-head { margin: var(--space-5) 0 var(--space-3); }
+.calc-head h2 { font-size: var(--fs-20); }
+.calc-head p { font-size: var(--fs-13); line-height: 1.6; }
+.calc-badge { border: 0; padding: 2px 9px; border-radius: 999px; background: var(--mint); color: var(--accent); }
+
+/* 입력 — 상자를 걷는다. 카드로 보이는 것은 결과 하나만 남긴다 */
+.calc-input-card { padding: 0; border: 0; border-radius: 0; gap: var(--space-5); }
+.preset-label { display: none; }
+.preset-chip { border-color: var(--rule); border-radius: 999px; color: var(--text-2); }
+.field > label, .field > .field-label { font-size: var(--fs-13); font-weight: 600; color: var(--muted); }
+.field--amount > label { font-size: var(--fs-15); color: var(--text); }
+.field--amount .input-wrap input { border-color: var(--accent); background: var(--paper); }
+.range-scale { display: none; }
+.field--amount > .help { display: none; }
+.help { font-size: 12.5px; }
+select, .segmented { background-color: var(--paper); }
+
+/* 결과 — 이 화면의 주인공 */
+.calc-result { padding: 0; border: 0; overflow: hidden; background: var(--wash); gap: 0; }
+.calc-result > * { margin-left: var(--space-5); margin-right: var(--space-5); }
+.calc-result > .result-hero { margin: 0; padding: var(--space-5) var(--space-5) var(--space-5); background: var(--accent); border-radius: var(--radius-12) var(--radius-12) 0 0; }
+.result-hero .result-label { color: rgba(255, 255, 255, 0.78); }
+.result-hero .result-value { color: #FFFFFF; font-size: 40px; line-height: 1.2; }
+.result-hero .result-sub { color: rgba(255, 255, 255, 0.82); font-size: var(--fs-13); }
+.result-hero .result-sub strong { color: #FFFFFF; }
+.calc-result > .ratio-line { margin-top: var(--space-4); padding: 0; border-left: 0; color: var(--accent-strong); font-size: var(--fs-15); font-weight: 600; }
+.calc-result > .result-stats { margin-top: var(--space-4); gap: var(--space-3); }
+.stat { padding-top: 0; border-top: 0; }
+.stat .s-label { font-size: 12.5px; }
+.stat .s-value { font-size: var(--fs-17); }
+.calc-result > .breakdown { margin-top: var(--space-4); border-top: 1px solid var(--rule); font-size: var(--fs-15); }
+.breakdown li { border-bottom-color: transparent; padding-top: 7px; padding-bottom: 7px; }
+.breakdown li .b-label { color: var(--muted); }
+.breakdown li .b-val { font-weight: 600; }
+.calc-result > .note-box { margin-top: var(--space-3); border-left: 0; padding: 0; font-size: var(--fs-13); color: var(--muted); }
+/* 결과 아래 단추 둘은 글 링크로 낮춘다. 채운 단추가 결과 숫자와 다투지 않게 */
+.calc-result > .result-cta { margin-top: var(--space-3); margin-bottom: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--rule); gap: 2px; }
+.cta-chip, .cta-chip--primary { min-height: 0; padding: 7px 0; border: 0; background: transparent; color: var(--accent-strong); font-size: var(--fs-15); font-weight: 600; justify-content: space-between; }
+.cta-chip--primary:hover, .cta-chip:hover { background: transparent; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.cta-chip:not(.cta-chip--primary) { color: var(--text-2); font-weight: 500; }
+
+/* 그 아래 — 참고 자료. 상자를 걷고 한 단계 작게 */
+.calc-extra { margin-top: var(--space-8); padding: var(--space-5) 0 0; border: 0; border-top: 1px solid var(--rule); border-radius: 0; }
+.compare-block h3, .calc-notes h3 { font-size: var(--fs-15); font-weight: 700; color: var(--text-2); letter-spacing: 0; }
+.calc-notes > div { border-top-color: var(--rule); }
+.calc-notes p, .tip-list { font-size: 14px; color: var(--muted); }
+.more-link { font-size: 14px; }
+
+/* 구역 제목도 한 단계 낮춘다(계산기 아래는 전부 '더 볼 것') */
+.section { padding-top: var(--space-10); }
+.section-head h2 { font-size: var(--fs-20); }
+.section-head p { font-size: 14px; }
+
+@media (min-width: 961px) {
+  .calc-grid { gap: var(--space-10); min-height: 0; }
+  .calc-head h2 { font-size: var(--fs-26); }
+}
+
+@media (max-width: 640px) {
+  /* 첫 화면은 제목과 요점만. 긴 설명은 계산기 이름 아래 한 줄이 대신한다 */
+  .hero { padding: var(--space-5) 0 var(--space-3); }
+  .hero-desc { display: none; }
+  .hero h1 { min-height: 70px; }
+  .calc-head p { display: none; }
+  .calc-result { padding: 0; }
+  .result-hero .result-value { font-size: var(--fs-34); }
+  .calc-extra { padding: var(--space-4) 0 0; }
+}
+
+/* 결과에 붙는 제휴 카드 — 결과 숫자 다음으로 눈에 띄되, 광고임이 먼저 읽히게 */
+.calc-result > .result-cta { border-top: 0; padding-top: 0; }
+.deal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "tag tag" "title cta" "desc cta";
+  align-items: center;
+  gap: 2px 14px;
+  padding: 14px 16px;
+  border: 1px solid #E9DFC2;
+  border-radius: var(--radius-12);
+  background: #FFF9E8;
+  color: var(--text);
+  text-decoration: none;
+}
+.deal:hover { border-color: #D9B64A; text-decoration: none; color: var(--text); }
+.deal-tag { grid-area: tag; justify-self: start; margin-bottom: 4px; color: #7A5B00; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
+.deal-title { grid-area: title; font-size: var(--fs-17); font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; }
+.deal-desc { grid-area: desc; color: var(--text-2); font-size: var(--fs-13); line-height: 1.55; }
+.deal-cta { grid-area: cta; padding: 9px 14px; border-radius: 999px; background: var(--accent); color: var(--accent-contrast); font-size: 14px; font-weight: 700; white-space: nowrap; }
+.deal:hover .deal-cta { background: var(--accent-strong); }
+@media (max-width: 640px) {
+  .deal { grid-template-columns: 1fr; grid-template-areas: "tag" "title" "desc" "cta"; }
+  .deal-cta { justify-self: start; margin-top: 10px; }
+}
+/* 결과에 제휴 카드를 붙였으면 맨 아래 같은 링크의 카드는 접는다(배너만 남긴다) */
+.has-deals .cp-grid { display: none; }
+/* 구역이 container 와 같은 요소일 때 좌우 여백이 0이 되던 것 */
+.section.container { padding-left: 20px; padding-right: 20px; }
