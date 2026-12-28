@@ -117,7 +117,7 @@ window.SITE_CONFIG = {
       tag: "오늘의 특가",
       title: "쿠팡 골드박스 · 매일 바뀌는 오늘의 특가",
       desc: "생필품·생활용품·가전까지 하루 특가로 모은 쿠팡 골드박스예요. 장보기 전에 오늘 할인 품목부터 확인해 보세요.",
-      url: "https://link.coupang.com/a/jLPdznNS8q"
+      url: "https://link.coupang.com/a/jQcbyxQKLA"
     }
   ]
 };
