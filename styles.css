@@ -926,6 +926,39 @@ input[type="number"]:focus, select:focus { border-color: var(--accent); }
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
+/* 쿠팡 추천 위젯 (120×240) — v6 카드와 같은 헤어라인 상자, 위젯 옆에 안내 문구 */
+.cp-widget {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-top: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-12);
+  background: var(--paper);
+}
+.cp-widget-frame {
+  flex: 0 0 auto;
+  padding: var(--space-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-12);
+  background: var(--paper);
+  line-height: 0;
+  overflow: hidden;
+}
+.cp-widget-frame iframe { display: block; width: 120px; height: 240px; border: 0; }
+.cp-widget-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); min-width: 0; }
+.cp-widget-title { font-size: var(--fs-20); font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; }
+.cp-widget-desc { margin: 0; color: var(--text-2); font-size: var(--fs-15); line-height: 1.6; }
+.cp-widget-note { margin: 0; color: var(--muted); font-size: var(--fs-13); line-height: 1.55; }
+@media (max-width: 640px) {
+  .cp-widget { flex-direction: column; align-items: center; gap: var(--space-4); padding: var(--space-4); }
+  .cp-widget-body { align-items: stretch; gap: var(--space-2); width: 100%; }
+  .cp-widget-body .cp-tag { align-self: flex-start; }
+  .cp-widget-title { font-size: var(--fs-17); }
+}
+/* 결과 제휴 카드로 슬롯 그리드를 접었을 때는 구역 제목 아래 바로 위젯이 온다 */
+.has-deals .cp-widget { margin-top: 0; }
 .cp-banner-inner { flex: 0 0 auto; max-width: none; line-height: 0; }
 
 /* 가이드 카드 */
