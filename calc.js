@@ -2,9 +2,14 @@
  * 생활비 키트 — 계산 로직 모음 (순수 함수)
  * 브라우저에서는 window.LifeCalc, Node에서는 module.exports로 쓸 수 있습니다.
  *
- * 기준 시점: 2026년 12월
- *  - 소득세 기본세율·근로소득공제·근로소득세액공제: 국세청 (2026년 귀속)
- *  - 4대보험료율: 건강보험 7.19% / 장기요양 0.9448% / 국민연금 9.5% / 고용보험 실업급여 1.8% (2026년)
+ * 기준 시점: 2027년 1월 (2027년 1월분 보험료부터 적용되는 요율)
+ *  - 소득세 기본세율·근로소득공제·근로소득세액공제: 국세청 (2027년 귀속, 2026년 귀속과 동일. 2027-01-01 시행 소득세법 개정은 기본공제 부양가족 소득요건 완화 등)
+ *  - 4대보험료율(2027년): 국민연금 10.0% / 건강보험 7.19% / 장기요양 0.9994% / 고용보험 실업급여 2.0%
+ *    - 국민연금: 국민연금법 부칙 제4조(2027년은 1만분의 500, 근로자·사업주 각 5.0%)
+ *    - 건강보험: 2026-09-08 건강보험정책심의위원회 동결(근로자 3.595%), 국민건강보험법 시행령 제44조 1만분의 719
+ *    - 장기요양: 노인장기요양보험법 시행령(대통령령 제37003호) 제4조 100만분의 9,994(건강보험료의 13.90%)
+ *    - 고용보험: 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령(대통령령 제37053호) 제12조 1천분의 20(근로자 1.0%)
+ *  - 국민연금 기준소득월액 상한·하한: 659만 원 / 41만 원 (2026년 7월~2027년 6월, 보건복지부고시 제2026-31호)
  *  - 프리랜서 원천징수: 2026년 지급분 3.3%, 2027년 1월 1일 지급분부터 2.2% (소득세법 개정, 2026-12-22 공포)
  *  - 이자소득세: 15.4% (소득세 14% + 지방소득세 1.4%)
  * 모든 결과는 참고용 추정치입니다.
@@ -16,14 +21,14 @@
 })(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : this), function () {
   "use strict";
 
-  var RATES_2026 = {
-    pension: 0.0475,       // 국민연금 근로자 부담 4.75% (전체 9.5%)
-    health: 0.03595,       // 건강보험 근로자 부담 3.595% (전체 7.19%)
-    healthRate: 0.0719,    // 건강보험 전체 요율
-    longTermRate: 0.009448,// 장기요양보험 전체 요율 (건강보험료 × 0.9448/7.19)
-    employment: 0.009,     // 고용보험 실업급여 근로자 부담 0.9% (전체 1.8%)
-    pensionMinBase: 400000,// 국민연금 기준소득월액 하한 (2026년 기준 참고값)
-    pensionMaxBase: 6370000 // 국민연금 기준소득월액 상한 (참고값, 매년 7월 조정)
+  var RATES_2027 = {
+    pension: 0.05,          // 국민연금 근로자 부담 5.0% (전체 10.0%, 2027년 1월분부터)
+    health: 0.03595,        // 건강보험 근로자 부담 3.595% (전체 7.19% 동결)
+    healthRate: 0.0719,     // 건강보험 전체 요율 (2027년 동결)
+    longTermRate: 0.009994, // 장기요양보험 전체 요율 (건강보험료 × 13.90%, 대통령령 제37003호)
+    employment: 0.01,       // 고용보험 실업급여 근로자 부담 1.0% (전체 2.0%, 대통령령 제37053호)
+    pensionMinBase: 410000, // 국민연금 기준소득월액 하한 (2026년 7월~2027년 6월, 보건복지부고시 제2026-31호)
+    pensionMaxBase: 6590000 // 국민연금 기준소득월액 상한 (2026년 7월~2027년 6월, 매년 7월 조정)
   };
 
   var TAX_BRACKETS = [
@@ -141,7 +146,7 @@
   }
 
   /* =========================================================
-   * 2. 연봉·월급 실수령액 간이 계산 (2026년 귀속 기준)
+   * 2. 연봉·월급 실수령액 간이 계산 (2027년 귀속 기준, 4대보험료는 2027년 1월분 요율)
    * ========================================================= */
   function earnedIncomeDeduction(totalSalary) {
     var s = Math.max(0, toNumber(totalSalary));
@@ -190,13 +195,13 @@
     var monthlyInsBase = Math.max(0, monthlyGross - monthlyTaxFree);
 
     var pensionBase = monthlyInsBase > 0
-      ? Math.min(Math.max(monthlyInsBase, RATES_2026.pensionMinBase), RATES_2026.pensionMaxBase)
+      ? Math.min(Math.max(monthlyInsBase, RATES_2027.pensionMinBase), RATES_2027.pensionMaxBase)
       : 0;
 
-    var pensionMonthly = floorWon(pensionBase * RATES_2026.pension);
-    var healthMonthly = floorWon(monthlyInsBase * RATES_2026.health);
-    var longTermMonthly = floorWon(healthMonthly * (RATES_2026.longTermRate / RATES_2026.healthRate));
-    var employmentMonthly = floorWon(monthlyInsBase * RATES_2026.employment);
+    var pensionMonthly = floorWon(pensionBase * RATES_2027.pension);
+    var healthMonthly = floorWon(monthlyInsBase * RATES_2027.health);
+    var longTermMonthly = floorWon(healthMonthly * (RATES_2027.longTermRate / RATES_2027.healthRate));
+    var employmentMonthly = floorWon(monthlyInsBase * RATES_2027.employment);
     var insuranceMonthly = pensionMonthly + healthMonthly + longTermMonthly + employmentMonthly;
 
     var totalSalary = Math.max(0, annualGross - monthlyTaxFree * 12);
@@ -405,7 +410,7 @@
   }
 
   return {
-    RATES_2026: RATES_2026,
+    RATES_2027: RATES_2027,
     TAX_BRACKETS: TAX_BRACKETS,
     FREELANCE_TYPES: FREELANCE_TYPES,
     SAVINGS_TAX_RATE: SAVINGS_TAX_RATE,
